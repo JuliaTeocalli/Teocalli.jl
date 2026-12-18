@@ -1,0 +1,121 @@
+# Cluster simulation: what the fast suite cannot test without a cluster. Three jobs on ubuntu-latest:
+#   memory-limit  a container with --memory=3g: jobs that outgrow it stop by their own budget (over_budget(memory)), nothing is killed, the kernel does not OOM-kill (docker inspect).
+#   slurm         a real single-node Slurm: job arrays with --mem/--time/--signal, the warning signal, scancel and resume, the same bytes as a local run. Tried first in a maintained
+#                 single-node container image; if that does not work, with slurm-wlm from apt on the runner.
+#   environment   a read-only shared depot with JULIA_PKG_OFFLINE, and a sysimage built by contrib/sysimage.jl used by a worker.
+# Not part of the fast suite (test/runtests.jl); it runs on demand.
+name: Cluster simulation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  memory-limit:
+    name: container with a 3 GiB memory limit
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the memory-limit test in a container (memory and swap both 3 GiB)
+        run: |
+          docker pull julia:1.12
+          set +e
+          docker run --name tcl-mem --memory=3g --memory-swap=3g -v "$PWD:/work" -w /work julia:1.12 \
+            bash -c 'julia --project=test -e "using Pkg; Pkg.instantiate()" && julia --project=test -t 2 --heap-size-hint=2G test/cluster/memory_limit.jl'
+          status=$?
+          set -e
+          oom=$(docker inspect -f '{{.State.OOMKilled}}' tcl-mem)
+          echo "exit status $status, OOMKilled=$oom"
+          docker rm tcl-mem
+          test "$oom" = "false"
+          exit $status
+
+  slurm:
+    name: real single-node Slurm
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # candidate single-node Slurm images, tried in order (Docker Hub); the first that pulls and answers `sinfo` is used
+      SLURM_IMAGES: "nathanhess/slurm:latest misterfitz/slurm:latest autosubmit/slurm-openssh-container:latest"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.12'
+      - name: Instantiate the test environment
+        run: julia --project=test -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'
+      - name: Slurm in a container (Julia and the repository mounted in)
+        id: container
+        continue-on-error: true
+        run: |
+          JULIA_ROOT=$(dirname "$(dirname "$(readlink -f "$(which julia)")")")
+          for img in $SLURM_IMAGES; do
+            echo "::group::try $img"
+            docker rm -f slurm >/dev/null 2>&1 || true
+            if docker pull "$img" && docker run -d --name slurm -h slurmctl --user root \
+                 -v "$PWD:/work" -v "$JULIA_ROOT:/julia:ro" -v "$HOME/.julia:/root/.julia" "$img"; then
+              for i in $(seq 1 30); do docker exec slurm sinfo -h >/dev/null 2>&1 && ok=1 && break; sleep 2; done
+              if [ "${ok:-0}" = 1 ]; then echo "use $img" ; echo "image=$img" >> "$GITHUB_OUTPUT"; echo "::endgroup::"; break; fi
+            fi
+            echo "::endgroup::"
+          done
+          test -n "$(grep '^image=' "$GITHUB_OUTPUT")"
+          docker exec -w /work slurm bash -c 'export HOME=/root; /julia/bin/julia --project=test -t 2 --heap-size-hint=2G test/cluster/slurm.jl'
+      - name: Slurm from apt on the runner (when no container image worked)
+        if: steps.container.outcome != 'success'
+        run: |
+          echo "::warning::no single-node Slurm container worked; using slurm-wlm from apt on the runner"
+          sudo apt-get update -qq && sudo apt-get install -y -qq slurm-wlm munge
+          sudo /usr/sbin/create-munge-key -f || true
+          sudo systemctl start munge || sudo service munge start
+          CPUS=$(nproc); MEM=$(free -m | awk '/Mem:/ {print $2}')
+          sudo mkdir -p /var/spool/slurmd /var/spool/slurmctld /var/log/slurm
+          sudo chown -R slurm:slurm /var/spool/slurmd /var/spool/slurmctld /var/log/slurm
+          sudo tee /etc/slurm/slurm.conf >/dev/null <<CONF
+          ClusterName=ci
+          SlurmctldHost=$(hostname)
+          MpiDefault=none
+          ProctrackType=proctrack/linuxproc
+          ReturnToService=2
+          SlurmctldPidFile=/var/run/slurmctld.pid
+          SlurmdPidFile=/var/run/slurmd.pid
+          SlurmdSpoolDir=/var/spool/slurmd
+          StateSaveLocation=/var/spool/slurmctld
+          SlurmUser=slurm
+          SchedulerType=sched/backfill
+          SelectType=select/cons_tres
+          SelectTypeParameters=CR_Core_Memory
+          TaskPlugin=task/none
+          SlurmctldLogFile=/var/log/slurm/slurmctld.log
+          SlurmdLogFile=/var/log/slurm/slurmd.log
+          NodeName=$(hostname) CPUs=$CPUS RealMemory=$MEM State=UNKNOWN
+          PartitionName=debug Nodes=$(hostname) Default=YES MaxTime=INFINITE State=UP
+          CONF
+          sudo sed -i 's/^ *//' /etc/slurm/slurm.conf
+          sudo slurmctld && sudo slurmd
+          for i in $(seq 1 30); do sinfo -h | grep -q idle && break; sleep 2; done
+          sinfo
+          julia --project=test -t 2 --heap-size-hint=2G test/cluster/slurm.jl
+      - name: Slurm logs on failure
+        if: failure()
+        run: |
+          sudo tail -n 50 /var/log/slurm/*.log 2>/dev/null || true
+          docker logs slurm 2>&1 | tail -n 50 || true
+
+  environment:
+    name: depots and sysimage
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.12'
+      - name: Instantiate the test environment
+        run: julia --project=test -e 'using Pkg; Pkg.instantiate()'
+      - name: Read-only shared depot, offline
+        run: julia --project=test -t 2 --heap-size-hint=4G test/cluster/environment.jl
+      - name: Build a sysimage and run a job with it
+        run: |
+          julia contrib/sysimage.jl "$RUNNER_TEMP/teocalli.so"
+          TEOCALLI_SYSIMAGE="$RUNNER_TEMP/teocalli.so" julia --project=test -t 2 --heap-size-hint=4G test/cluster/environment.jl

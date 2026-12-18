@@ -1,0 +1,48 @@
+name: Property tests
+# Generated examples (Supposition.jl), weekly and on demand. The seed is a fresh one on every run unless TEOCALLI_PROPERTY_SEED is set; the log prints it,
+# so that a failing run can be repeated. A scheduled failure opens an issue, or comments on the open one.
+on:
+  workflow_dispatch:
+    inputs:
+      examples:
+        description: 'Generated examples per property'
+        default: '1000'
+  schedule:
+    - cron: '17 3 * * 1'   # Mondays 03:17 UTC
+permissions:
+  contents: read
+jobs:
+  properties:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.12'
+      - uses: julia-actions/cache@v2
+      - name: Instantiate the test environment
+        run: julia --project=test --heap-size-hint=4G -e 'using Pkg; Pkg.instantiate()'
+      - name: 'Property tests with generated examples (Supposition.jl; algebra, spaces, tower at a tenth of the examples, batch draws without shrinking)'
+        env:
+          TEOCALLI_PROPERTY_EXAMPLES: ${{ github.event.inputs.examples || '1000' }}
+        run: julia --project=test -t 2 --heap-size-hint=4G test/run_properties.jl
+      - name: Keep the recorded counterexamples (commit them to test/SuppositionDB/ so that the fast suite replays them)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: supposition-counterexamples
+          path: test/SuppositionDB/
+          if-no-files-found: ignore
+      - name: Open an issue, or comment on the open one (scheduled runs)
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          n=$(gh issue list --state open --search "Weekly property run failed in:title" --json number --jq '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body "Failed again: $url"
+          else gh issue create --title "Weekly property run failed" --body "See $url; counterexamples are in the run's artifacts."; fi

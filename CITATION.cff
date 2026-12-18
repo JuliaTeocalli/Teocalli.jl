@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use Teocalli.jl, please cite it, and also cite Kenzo."
+title: "Teocalli.jl: homotopy groups of simplicial sets by effective homology"
+type: software
+version: 0.1.0
+license: GPL-3.0-or-later
+repository-code: "https://github.com/JuliaTeocalli/Teocalli.jl"
+authors:
+  - family-names: Ong
+    given-names: Gabriel
+abstract: >-
+  Teocalli.jl computes homotopy groups of finite simplicial sets by effective homology (the Whitehead tower), together with
+  the homology of loop spaces and of Eilenberg-MacLane spaces and the pages of Serre and Eilenberg-Moore spectral sequences.
+  It is a Julia port of Kenzo, and its results agree with Kenzo's wherever both run.
+keywords:
+  - algebraic topology
+  - effective homology
+  - homotopy groups
+  - Whitehead tower
+  - Kenzo
+references:
+  - type: software
+    title: "Kenzo"
+    authors:
+      - family-names: Dousson
+        given-names: Xavier
+      - family-names: Rubio
+        given-names: Julio
+      - family-names: Sergeraert
+        given-names: Francis
+      - family-names: Siret
+        given-names: Yvon
+    year: 1999
+    notes: "Institut Fourier, Grenoble; translated from the fork https://github.com/miguelmarco/kenzo, commit 7fc399c."
+  - type: article
+    title: "Constructive algebraic topology"
+    authors:
+      - family-names: Rubio
+        given-names: Julio
+      - family-names: Sergeraert
+        given-names: Francis
+    journal: "Bulletin des Sciences Mathématiques"
+    volume: 126
+    start: 389
+    end: 412
+    year: 2002

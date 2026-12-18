@@ -1,0 +1,5191 @@
+# Correspondence between Teocalli.jl and Kenzo, the Common Lisp program of Francis Sergeraert and coauthors of
+# which Teocalli is a Julia port. One entry per Kenzo definition that Teocalli ports: `kenzo` (the Lisp name), `kenzo_file` and `kenzo_line` (in Kenzo's
+# source tree), `source` (the Teocalli file) and `teocalli` (the Julia definition; empty when the file as a whole ports it).
+# `cited_as`: the form in which the source cites it (the name, or NAME-INTR for the function Kenzo builds it from).
+# `cited = false`: the Kenzo name occurs in the source only as an ordinary word or identifier, not in a citation (kept so that the coverage
+# count is unchanged; the Correspondence page lists only `cited = true`). The Correspondence page of the manual is generated from this file.
+
+[[entry]]
+kenzo = "SMITH"
+kenzo_file = "src/smith.lisp"
+kenzo_line = 438
+source = "src/AbelianGroups.jl"
+teocalli = ""
+cited = true
+cited_as = "smith"
+
+[[entry]]
+kenzo = "HOMOTOPY"
+kenzo_file = "src/anromero/homotopy.lisp"
+kenzo_line = 413
+source = "src/Algebra/AiBjC.jl"
+teocalli = ""
+cited = true
+cited_as = "homotopy"
+
+[[entry]]
+kenzo = "K"
+kenzo_file = "src/chain-complexes.lisp"
+kenzo_line = 81
+source = "src/Algebra/AiBjC.jl"
+teocalli = ""
+cited = false
+cited_as = "k"
+
+[[entry]]
+kenzo = "REDUCTION"
+kenzo_file = "src/classes.lisp"
+kenzo_line = 300
+source = "src/Algebra/AiBjC.jl"
+teocalli = ""
+cited = true
+cited_as = "reduction"
+
+[[entry]]
+kenzo = "CMBN"
+kenzo_file = "src/combinations.lisp"
+kenzo_line = 125
+source = "src/Algebra/AiBjC.jl"
+teocalli = ""
+cited = true
+cited_as = "cmbn"
+
+[[entry]]
+kenzo = "CONE"
+kenzo_file = "src/cones.lisp"
+kenzo_line = 169
+source = "src/Algebra/AiBjC.jl"
+teocalli = ""
+cited = true
+cited_as = "cone"
+
+[[entry]]
+kenzo = "GNRT"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 93
+source = "src/Algebra/AiBjC.jl"
+teocalli = ""
+cited = true
+cited_as = "gnrt"
+
+[[entry]]
+kenzo = "-GNRT"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 102
+source = "src/Algebra/AiBjC.jl"
+teocalli = ""
+cited = true
+cited_as = "gnrt"
+
+[[entry]]
+kenzo = "TCC"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 286
+source = "src/Algebra/AiBjC.jl"
+teocalli = ""
+cited = true
+cited_as = "tcc"
+
+[[entry]]
+kenzo = "CON0"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 425
+source = "src/Algebra/AiBjC.jl"
+teocalli = ""
+cited = true
+cited_as = "con0"
+
+[[entry]]
+kenzo = "CON1"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 429
+source = "src/Algebra/AiBjC.jl"
+teocalli = ""
+cited = true
+cited_as = "con1"
+
+[[entry]]
+kenzo = "AiBjC-RDCT-F-IMPL"
+kenzo_file = "src/pushout/AiBjC-rdct.lisp"
+kenzo_line = 20
+source = "src/Algebra/AiBjC.jl"
+teocalli = ""
+cited = true
+cited_as = "aibjc-rdct-f-impl"
+
+[[entry]]
+kenzo = "AiBjC-RDCT"
+kenzo_file = "src/pushout/AiBjC-rdct.lisp"
+kenzo_line = 88
+source = "src/Algebra/AiBjC.jl"
+teocalli = ""
+cited = true
+cited_as = "aibjc-rdct"
+
+[[entry]]
+kenzo = "pushout"
+kenzo_file = "src/pushout/Pushout.lisp"
+kenzo_line = 156
+source = "src/Algebra/AiBjC.jl"
+teocalli = ""
+cited = true
+cited_as = "pushout"
+
+[[entry]]
+kenzo = "BUILD-ALGB"
+kenzo_file = "src/algebras.lisp"
+kenzo_line = 26
+source = "src/Algebra/Bar.jl"
+teocalli = ""
+cited = true
+cited_as = "build-algb"
+
+[[entry]]
+kenzo = "ABAR"
+kenzo_file = "src/bar.lisp"
+kenzo_line = 15
+source = "src/Algebra/Bar.jl"
+teocalli = ""
+cited = true
+cited_as = "abar"
+
+[[entry]]
+kenzo = "BAR-CMPR"
+kenzo_file = "src/bar.lisp"
+kenzo_line = 67
+source = "src/Algebra/Bar.jl"
+teocalli = ""
+cited = true
+cited_as = "bar-cmpr"
+
+[[entry]]
+kenzo = "BAR-BASIS-LENGTH"
+kenzo_file = "src/bar.lisp"
+kenzo_line = 86
+source = "src/Algebra/Bar.jl"
+teocalli = ""
+cited = true
+cited_as = "bar-basis-length"
+
+[[entry]]
+kenzo = "BAR-BASIS"
+kenzo_file = "src/bar.lisp"
+kenzo_line = 120
+source = "src/Algebra/Bar.jl"
+teocalli = ""
+cited = true
+cited_as = "bar-basis"
+
+[[entry]]
+kenzo = "BAR-INTR-VRTC-DFFR"
+kenzo_file = "src/bar.lisp"
+kenzo_line = 144
+source = "src/Algebra/Bar.jl"
+teocalli = ""
+cited = true
+cited_as = "bar-intr-vrtc-dffr"
+
+[[entry]]
+kenzo = "VRTC-BAR"
+kenzo_file = "src/bar.lisp"
+kenzo_line = 200
+source = "src/Algebra/Bar.jl"
+teocalli = ""
+cited = true
+cited_as = "vrtc-bar"
+
+[[entry]]
+kenzo = "BAR-INTR-HRZN-DFFR"
+kenzo_file = "src/bar.lisp"
+kenzo_line = 219
+source = "src/Algebra/Bar.jl"
+teocalli = ""
+cited = true
+cited_as = "bar-intr-hrzn-dffr"
+
+[[entry]]
+kenzo = "BAR-HRZN-DFFR"
+kenzo_file = "src/bar.lisp"
+kenzo_line = 294
+source = "src/Algebra/Bar.jl"
+teocalli = "bar_horizontal_differential"
+cited = true
+cited_as = "bar-hrzn-dffr"
+
+[[entry]]
+kenzo = "BAR-INTR-DFFR"
+kenzo_file = "src/bar.lisp"
+kenzo_line = 305
+source = "src/Algebra/Bar.jl"
+teocalli = ""
+cited = true
+cited_as = "bar-intr-dffr"
+
+[[entry]]
+kenzo = "BAR"
+kenzo_file = "src/bar.lisp"
+kenzo_line = 319
+source = "src/Algebra/Bar.jl"
+teocalli = ""
+cited = true
+cited_as = "bar"
+
+[[entry]]
+kenzo = "NCMBN-BAR"
+kenzo_file = "src/bar.lisp"
+kenzo_line = 372
+source = "src/Algebra/Bar.jl"
+teocalli = "vertical_bar"
+cited = true
+cited_as = "ncmbn-bar"
+
+[[entry]]
+kenzo = "MRPH-VRTC-BAR-INTR"
+kenzo_file = "src/bar.lisp"
+kenzo_line = 383
+source = "src/Algebra/Bar.jl"
+teocalli = "vertical_bar"
+cited = true
+cited_as = "mrph-vrtc-bar-intr"
+
+[[entry]]
+kenzo = "HMTP-VRTC-BAR-INTR"
+kenzo_file = "src/bar.lisp"
+kenzo_line = 412
+source = "src/Algebra/Bar.jl"
+teocalli = "homotopy_vertical_bar"
+cited = true
+cited_as = "hmtp-vrtc-bar-intr"
+
+[[entry]]
+kenzo = "HMTP-VRTC-BAR"
+kenzo_file = "src/bar.lisp"
+kenzo_line = 480
+source = "src/Algebra/Bar.jl"
+teocalli = ""
+cited = true
+cited_as = "hmtp-vrtc-bar"
+
+[[entry]]
+kenzo = "ADD"
+kenzo_file = "src/chcm-elementary-op.lisp"
+kenzo_line = 165
+source = "src/Algebra/Bar.jl"
+teocalli = "bar"
+cited = true
+cited_as = "add"
+
+[[entry]]
+kenzo = "MORPHISM"
+kenzo_file = "src/classes.lisp"
+kenzo_line = 214
+source = "src/Algebra/Bar.jl"
+teocalli = "BarGenerator"
+cited = true
+cited_as = "morphism"
+
+[[entry]]
+kenzo = "ALGEBRA"
+kenzo_file = "src/classes.lisp"
+kenzo_line = 511
+source = "src/Algebra/Bar.jl"
+teocalli = ""
+cited = true
+cited_as = "algebra"
+
+[[entry]]
+kenzo = "BUILD-RDCT"
+kenzo_file = "src/effective-homology.lisp"
+kenzo_line = 40
+source = "src/Algebra/Bar.jl"
+teocalli = "vertical_bar"
+cited = true
+cited_as = "build-rdct"
+
+[[entry]]
+kenzo = "ADD"
+kenzo_file = "src/effective-homology.lisp"
+kenzo_line = 354
+source = "src/Algebra/Bar.jl"
+teocalli = "bar"
+cited = true
+cited_as = "add"
+
+[[entry]]
+kenzo = "BASIS"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 198
+source = "src/Algebra/Bar.jl"
+teocalli = "BarGenerator"
+cited = true
+cited_as = "basis"
+
+[[entry]]
+kenzo = "APRD"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 570
+source = "src/Algebra/Bar.jl"
+teocalli = "BarGenerator"
+cited = true
+cited_as = "aprd"
+
+[[entry]]
+kenzo = "BRGN"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 579
+source = "src/Algebra/Bar.jl"
+teocalli = ""
+cited = true
+cited_as = "brgn"
+
+[[entry]]
+kenzo = "BC-BASIS"
+kenzo_file = "src/anromero/bicomplexes.lisp"
+kenzo_line = 138
+source = "src/Algebra/Bicomplexes.jl"
+teocalli = ""
+cited = true
+cited_as = "bc-basis"
+
+[[entry]]
+kenzo = "BC-INTR-DFFR"
+kenzo_file = "src/anromero/bicomplexes.lisp"
+kenzo_line = 181
+source = "src/Algebra/Bicomplexes.jl"
+teocalli = ""
+cited = true
+cited_as = "bc-intr-dffr"
+
+[[entry]]
+kenzo = "LIST-OF-MRPH-BCBASIS"
+kenzo_file = "src/anromero/bicomplexes.lisp"
+kenzo_line = 277
+source = "src/Algebra/Bicomplexes.jl"
+teocalli = ""
+cited = true
+cited_as = "list-of-mrph-bcbasis"
+
+[[entry]]
+kenzo = "LIST-OF-MRPH-DFFR1"
+kenzo_file = "src/anromero/bicomplexes.lisp"
+kenzo_line = 297
+source = "src/Algebra/Bicomplexes.jl"
+teocalli = ""
+cited = true
+cited_as = "list-of-mrph-dffr1"
+
+[[entry]]
+kenzo = "LIST-OF-MRPH-DFFR2"
+kenzo_file = "src/anromero/bicomplexes.lisp"
+kenzo_line = 311
+source = "src/Algebra/Bicomplexes.jl"
+teocalli = ""
+cited = true
+cited_as = "list-of-mrph-dffr2"
+
+[[entry]]
+kenzo = "LIST-OF-MRPH-BC-CMPR"
+kenzo_file = "src/anromero/bicomplexes.lisp"
+kenzo_line = 328
+source = "src/Algebra/Bicomplexes.jl"
+teocalli = ""
+cited = true
+cited_as = "list-of-mrph-bc-cmpr"
+
+[[entry]]
+kenzo = "LIST-OF-MRPH-BUILD-BICM"
+kenzo_file = "src/anromero/bicomplexes.lisp"
+kenzo_line = 355
+source = "src/Algebra/Bicomplexes.jl"
+teocalli = ""
+cited = true
+cited_as = "list-of-mrph-build-bicm"
+
+[[entry]]
+kenzo = "BCFlin"
+kenzo_file = "src/anromero/filtered-complexes.lisp"
+kenzo_line = 666
+source = "src/Algebra/Bicomplexes.jl"
+teocalli = ""
+cited = true
+cited_as = "bcflin"
+
+[[entry]]
+kenzo = "CHANGE-BICM-TO-FLCC"
+kenzo_file = "src/anromero/filtered-complexes.lisp"
+kenzo_line = 688
+source = "src/Algebra/Bicomplexes.jl"
+teocalli = ""
+cited = true
+cited_as = "change-bicm-to-flcc"
+
+[[entry]]
+kenzo = "BICOMPLEX-SPECTRAL-SEQUENCE"
+kenzo_file = "src/anromero/spectral-sequences.lisp"
+kenzo_line = 1709
+source = "src/Algebra/Bicomplexes.jl"
+teocalli = ""
+cited = true
+cited_as = "bicomplex-spectral-sequence"
+
+[[entry]]
+kenzo = "CMPR"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 180
+source = "src/Algebra/Bicomplexes.jl"
+teocalli = ""
+cited = true
+cited_as = "cmpr"
+
+[[entry]]
+kenzo = "DEGR1"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 478
+source = "src/Algebra/Bicomplexes.jl"
+teocalli = ""
+cited = true
+cited_as = "degr1"
+
+[[entry]]
+kenzo = "D"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 718
+source = "src/Algebra/Bicomplexes.jl"
+teocalli = ""
+cited = true
+cited_as = "d"
+
+[[entry]]
+kenzo = "DISPATCH-BICN-CMBN"
+kenzo_file = "src/bicones.lisp"
+kenzo_line = 11
+source = "src/Algebra/Bicones.jl"
+teocalli = ""
+cited = true
+cited_as = "dispatch-bicn-cmbn"
+
+[[entry]]
+kenzo = "BICN-CMBN-CMBNB"
+kenzo_file = "src/bicones.lisp"
+kenzo_line = 38
+source = "src/Algebra/Bicones.jl"
+teocalli = ""
+cited = true
+cited_as = "bicn-cmbn-cmbnb"
+
+[[entry]]
+kenzo = "MAKE-BICN-CMBN"
+kenzo_file = "src/bicones.lisp"
+kenzo_line = 107
+source = "src/Algebra/Bicones.jl"
+teocalli = ""
+cited = true
+cited_as = "make-bicn-cmbn"
+
+[[entry]]
+kenzo = "BICONE-CMPR"
+kenzo_file = "src/bicones.lisp"
+kenzo_line = 156
+source = "src/Algebra/Bicones.jl"
+teocalli = ""
+cited = true
+cited_as = "bicone-cmpr"
+
+[[entry]]
+kenzo = "BICONE-BASIS"
+kenzo_file = "src/bicones.lisp"
+kenzo_line = 174
+source = "src/Algebra/Bicones.jl"
+teocalli = ""
+cited = true
+cited_as = "bicone-basis"
+
+[[entry]]
+kenzo = "BICONE-INTR-DFFR"
+kenzo_file = "src/bicones.lisp"
+kenzo_line = 202
+source = "src/Algebra/Bicones.jl"
+teocalli = ""
+cited = true
+cited_as = "bicone-intr-dffr"
+
+[[entry]]
+kenzo = "BICONE"
+kenzo_file = "src/bicones.lisp"
+kenzo_line = 228
+source = "src/Algebra/Bicones.jl"
+teocalli = ""
+cited = true
+cited_as = "bicone"
+
+[[entry]]
+kenzo = "CMPS"
+kenzo_file = "src/bicones.lisp"
+kenzo_line = 261
+source = "src/Algebra/Bicones.jl"
+teocalli = ""
+cited = true
+cited_as = "cmps"
+
+[[entry]]
+kenzo = "CMPS"
+kenzo_file = "src/chcm-elementary-op.lisp"
+kenzo_line = 69
+source = "src/Algebra/Bicones.jl"
+teocalli = ""
+cited = true
+cited_as = "cmps"
+
+[[entry]]
+kenzo = "TRIVIAL-HMEQ"
+kenzo_file = "src/effective-homology.lisp"
+kenzo_line = 213
+source = "src/Algebra/Bicones.jl"
+teocalli = "BiconeGenerator"
+cited = true
+cited_as = "trivial-hmeq"
+
+[[entry]]
+kenzo = "CMPS"
+kenzo_file = "src/effective-homology.lisp"
+kenzo_line = 334
+source = "src/Algebra/Bicones.jl"
+teocalli = ""
+cited = true
+cited_as = "cmps"
+
+[[entry]]
+kenzo = "LF"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 369
+source = "src/Algebra/Bicones.jl"
+teocalli = ""
+cited = true
+cited_as = "lf"
+
+[[entry]]
+kenzo = "LG"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 376
+source = "src/Algebra/Bicones.jl"
+teocalli = ""
+cited = true
+cited_as = "lg"
+
+[[entry]]
+kenzo = "LH"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 383
+source = "src/Algebra/Bicones.jl"
+teocalli = ""
+cited = true
+cited_as = "lh"
+
+[[entry]]
+kenzo = "RF"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 390
+source = "src/Algebra/Bicones.jl"
+teocalli = ""
+cited = true
+cited_as = "rf"
+
+[[entry]]
+kenzo = "RG"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 397
+source = "src/Algebra/Bicones.jl"
+teocalli = ""
+cited = true
+cited_as = "rg"
+
+[[entry]]
+kenzo = "RH"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 404
+source = "src/Algebra/Bicones.jl"
+teocalli = ""
+cited = true
+cited_as = "rh"
+
+[[entry]]
+kenzo = "BUILD-CHCM"
+kenzo_file = "src/chain-complexes.lisp"
+kenzo_line = 216
+source = "src/Algebra/ChainComplexes.jl"
+teocalli = ""
+cited = true
+cited_as = "build-chcm"
+
+[[entry]]
+kenzo = "BASIS2"
+kenzo_file = "src/chain-complexes.lisp"
+kenzo_line = 278
+source = "src/Algebra/ChainComplexes.jl"
+teocalli = "interner"
+cited = true
+cited_as = "basis2"
+
+[[entry]]
+kenzo = "CHAIN-COMPLEX"
+kenzo_file = "src/classes.lisp"
+kenzo_line = 149
+source = "src/Algebra/ChainComplexes.jl"
+teocalli = ""
+cited = true
+cited_as = "chain-complex"
+
+[[entry]]
+kenzo = "CHCM-MAT"
+kenzo_file = "src/homology-groups.lisp"
+kenzo_line = 542
+source = "src/Algebra/ChainComplexes.jl"
+teocalli = "dmatrix"
+cited = true
+cited_as = "chcm-mat"
+
+[[entry]]
+kenzo = "*CHCM-LIST*"
+kenzo_file = "src/kenzo.lisp"
+kenzo_line = 62
+source = "src/Algebra/ChainComplexes.jl"
+teocalli = ""
+cited = true
+cited_as = "*chcm-list*"
+
+[[entry]]
+kenzo = "DFFR"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 224
+source = "src/Algebra/ChainComplexes.jl"
+teocalli = ""
+cited = true
+cited_as = "dffr"
+
+[[entry]]
+kenzo = "CHCM-MTRX"
+kenzo_file = "src/smith.lisp"
+kenzo_line = 108
+source = "src/Algebra/ChainComplexes.jl"
+teocalli = "dmatrix"
+cited = true
+cited_as = "chcm-mtrx"
+
+[[entry]]
+kenzo = "COALGEBRA"
+kenzo_file = "src/classes.lisp"
+kenzo_line = 472
+source = "src/Algebra/Coalgebras.jl"
+teocalli = ""
+cited = true
+cited_as = "coalgebra"
+
+[[entry]]
+kenzo = "CLGB"
+kenzo_file = "src/coalgebras.lisp"
+kenzo_line = 21
+source = "src/Algebra/Coalgebras.jl"
+teocalli = ""
+cited = true
+cited_as = "clgb"
+
+[[entry]]
+kenzo = "BUILD-CLGB"
+kenzo_file = "src/coalgebras.lisp"
+kenzo_line = 26
+source = "src/Algebra/Coalgebras.jl"
+teocalli = ""
+cited = true
+cited_as = "build-clgb"
+
+[[entry]]
+kenzo = "CHANGE-CHCM-TO-CLGB"
+kenzo_file = "src/coalgebras.lisp"
+kenzo_line = 53
+source = "src/Algebra/Coalgebras.jl"
+teocalli = ""
+cited = true
+cited_as = "change-chcm-to-clgb"
+
+[[entry]]
+kenzo = "*CLGB-LIST*"
+kenzo_file = "src/kenzo.lisp"
+kenzo_line = 133
+source = "src/Algebra/Coalgebras.jl"
+teocalli = ""
+cited = true
+cited_as = "*clgb-list*"
+
+[[entry]]
+kenzo = "CPRD"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 509
+source = "src/Algebra/Coalgebras.jl"
+teocalli = ""
+cited = true
+cited_as = "cprd"
+
+[[entry]]
+kenzo = "DONE"
+kenzo_file = "src/various.lisp"
+kenzo_line = 94
+source = "src/Algebra/Coalgebras.jl"
+teocalli = ""
+cited = true
+cited_as = "done"
+
+[[entry]]
+kenzo = "ALLP"
+kenzo_file = "src/cobar.lisp"
+kenzo_line = 11
+source = "src/Algebra/Cobar.jl"
+teocalli = ""
+cited = true
+cited_as = "allp"
+
+[[entry]]
+kenzo = "COBAR-CMPR"
+kenzo_file = "src/cobar.lisp"
+kenzo_line = 45
+source = "src/Algebra/Cobar.jl"
+teocalli = ""
+cited = true
+cited_as = "cobar-cmpr"
+
+[[entry]]
+kenzo = "COBAR-BASIS-LENGTH"
+kenzo_file = "src/cobar.lisp"
+kenzo_line = 64
+source = "src/Algebra/Cobar.jl"
+teocalli = ""
+cited = true
+cited_as = "cobar-basis-length"
+
+[[entry]]
+kenzo = "COBAR-BASIS"
+kenzo_file = "src/cobar.lisp"
+kenzo_line = 96
+source = "src/Algebra/Cobar.jl"
+teocalli = ""
+cited = true
+cited_as = "cobar-basis"
+
+[[entry]]
+kenzo = "COBAR-INTR-VRTC-DFFR"
+kenzo_file = "src/cobar.lisp"
+kenzo_line = 173
+source = "src/Algebra/Cobar.jl"
+teocalli = ""
+cited = true
+cited_as = "cobar-intr-vrtc-dffr"
+
+[[entry]]
+kenzo = "VRTC-COBAR"
+kenzo_file = "src/cobar.lisp"
+kenzo_line = 229
+source = "src/Algebra/Cobar.jl"
+teocalli = ""
+cited = true
+cited_as = "vrtc-cobar"
+
+[[entry]]
+kenzo = "COBAR-INTR-HRZN-DFFR"
+kenzo_file = "src/cobar.lisp"
+kenzo_line = 248
+source = "src/Algebra/Cobar.jl"
+teocalli = ""
+cited = true
+cited_as = "cobar-intr-hrzn-dffr"
+
+[[entry]]
+kenzo = "COBAR-HRZN-DFFR"
+kenzo_file = "src/cobar.lisp"
+kenzo_line = 309
+source = "src/Algebra/Cobar.jl"
+teocalli = ""
+cited = true
+cited_as = "cobar-hrzn-dffr"
+
+[[entry]]
+kenzo = "COBAR-INTR-DFFR"
+kenzo_file = "src/cobar.lisp"
+kenzo_line = 320
+source = "src/Algebra/Cobar.jl"
+teocalli = ""
+cited = true
+cited_as = "cobar-intr-dffr"
+
+[[entry]]
+kenzo = "COBAR"
+kenzo_file = "src/cobar.lisp"
+kenzo_line = 335
+source = "src/Algebra/Cobar.jl"
+teocalli = ""
+cited = true
+cited_as = "cobar"
+
+[[entry]]
+kenzo = "CMBN-ALLP-CMBN-TNPR"
+kenzo_file = "src/cobar.lisp"
+kenzo_line = 357
+source = "src/Algebra/Cobar.jl"
+teocalli = ""
+cited = true
+cited_as = "cmbn-allp-cmbn-tnpr"
+
+[[entry]]
+kenzo = "NCMBN-COBAR"
+kenzo_file = "src/cobar.lisp"
+kenzo_line = 388
+source = "src/Algebra/Cobar.jl"
+teocalli = ""
+cited = true
+cited_as = "ncmbn-cobar"
+
+[[entry]]
+kenzo = "MRPH-VRTC-COBAR-INTR"
+kenzo_file = "src/cobar.lisp"
+kenzo_line = 399
+source = "src/Algebra/Cobar.jl"
+teocalli = ""
+cited = true
+cited_as = "mrph-vrtc-cobar-intr"
+
+[[entry]]
+kenzo = "HMTP-VRTC-COBAR-INTR"
+kenzo_file = "src/cobar.lisp"
+kenzo_line = 428
+source = "src/Algebra/Cobar.jl"
+teocalli = "CobarGenerator"
+cited = true
+cited_as = "hmtp-vrtc-cobar-intr"
+
+[[entry]]
+kenzo = "HMTP-VRTC-COBAR"
+kenzo_file = "src/cobar.lisp"
+kenzo_line = 482
+source = "src/Algebra/Cobar.jl"
+teocalli = ""
+cited = true
+cited_as = "hmtp-vrtc-cobar"
+
+[[entry]]
+kenzo = "HMEQ"
+kenzo_file = "src/effective-homology.lisp"
+kenzo_line = 187
+source = "src/Algebra/Cobar.jl"
+teocalli = "cobar_equivalence"
+cited = true
+cited_as = "hmeq"
+
+[[entry]]
+kenzo = "TERM"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 72
+source = "src/Algebra/Cobar.jl"
+teocalli = "CobarGenerator"
+cited = true
+cited_as = "term"
+
+[[entry]]
+kenzo = "-TERM"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 76
+source = "src/Algebra/Cobar.jl"
+teocalli = "CobarGenerator"
+cited = true
+cited_as = "term"
+
+[[entry]]
+kenzo = "CFFC"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 80
+source = "src/Algebra/Cobar.jl"
+teocalli = "CobarGenerator"
+cited = true
+cited_as = "cffc"
+
+[[entry]]
+kenzo = "-CFFC"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 89
+source = "src/Algebra/Cobar.jl"
+teocalli = "CobarGenerator"
+cited = true
+cited_as = "cffc"
+
+[[entry]]
+kenzo = "LBCC"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 355
+source = "src/Algebra/Cobar.jl"
+teocalli = "cobar_equivalence"
+cited = true
+cited_as = "lbcc"
+
+[[entry]]
+kenzo = "CBGN"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 518
+source = "src/Algebra/Cobar.jl"
+teocalli = ""
+cited = true
+cited_as = "cbgn"
+
+[[entry]]
+kenzo = "DO-CONTROL"
+kenzo_file = "src/chain-complexes.lisp"
+kenzo_line = 502
+source = "src/Algebra/Combinations.jl"
+teocalli = "check_combination"
+cited = true
+cited_as = "do-control"
+
+[[entry]]
+kenzo = "CHECK-CMBN"
+kenzo_file = "src/combinations.lisp"
+kenzo_line = 158
+source = "src/Algebra/Combinations.jl"
+teocalli = "check_combination"
+cited = true
+cited_as = "check-cmbn"
+
+[[entry]]
+kenzo = "ZERO-CMBN"
+kenzo_file = "src/combinations.lisp"
+kenzo_line = 184
+source = "src/Algebra/Combinations.jl"
+teocalli = "zero_combination"
+cited = true
+cited_as = "zero-cmbn"
+
+[[entry]]
+kenzo = "CMBN-OPPS"
+kenzo_file = "src/combinations.lisp"
+kenzo_line = 216
+source = "src/Algebra/Combinations.jl"
+teocalli = "negate_combination"
+cited = true
+cited_as = "cmbn-opps"
+
+[[entry]]
+kenzo = "N-CMBN"
+kenzo_file = "src/combinations.lisp"
+kenzo_line = 235
+source = "src/Algebra/Combinations.jl"
+teocalli = "n_combination"
+cited = true
+cited_as = "n-cmbn"
+
+[[entry]]
+kenzo = "2CMBN-ADD"
+kenzo_file = "src/combinations.lisp"
+kenzo_line = 259
+source = "src/Algebra/Combinations.jl"
+teocalli = "add_combinations"
+cited = true
+cited_as = "2cmbn-add"
+
+[[entry]]
+kenzo = "2CMBN-SBTR"
+kenzo_file = "src/combinations.lisp"
+kenzo_line = 331
+source = "src/Algebra/Combinations.jl"
+teocalli = "subtract_combinations"
+cited = true
+cited_as = "2cmbn-sbtr"
+
+[[entry]]
+kenzo = "CMBN-CMBN"
+kenzo_file = "src/combinations.lisp"
+kenzo_line = 513
+source = "src/Algebra/Combinations.jl"
+teocalli = "lincomb"
+cited = true
+cited_as = "cmbn-cmbn"
+
+[[entry]]
+kenzo = "NCMBN-ADD"
+kenzo_file = "src/combinations.lisp"
+kenzo_line = 611
+source = "src/Algebra/Combinations.jl"
+teocalli = "combination_from_terms"
+cited = true
+cited_as = "ncmbn-add"
+
+[[entry]]
+kenzo = "DSTR-ADD-TERM-TO-CMBN"
+kenzo_file = "src/combinations.lisp"
+kenzo_line = 629
+source = "src/Algebra/Combinations.jl"
+teocalli = ""
+cited = true
+cited_as = "dstr-add-term-to-cmbn"
+
+[[entry]]
+kenzo = "TERM-CMBN"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 133
+source = "src/Algebra/Combinations.jl"
+teocalli = "term_combination"
+cited = true
+cited_as = "term-cmbn"
+
+[[entry]]
+kenzo = "CONE-CMPR"
+kenzo_file = "src/cones.lisp"
+kenzo_line = 29
+source = "src/Algebra/Cones.jl"
+teocalli = ""
+cited = true
+cited_as = "cone-cmpr"
+
+[[entry]]
+kenzo = "CONE-BASIS"
+kenzo_file = "src/cones.lisp"
+kenzo_line = 53
+source = "src/Algebra/Cones.jl"
+teocalli = ""
+cited = true
+cited_as = "cone-basis"
+
+[[entry]]
+kenzo = "CONE-2MRPH-DIAG"
+kenzo_file = "src/cones.lisp"
+kenzo_line = 187
+source = "src/Algebra/Cones.jl"
+teocalli = ""
+cited = true
+cited_as = "cone-2mrph-diag"
+
+[[entry]]
+kenzo = "CONE-3MRPH-TRIANGLE"
+kenzo_file = "src/cones.lisp"
+kenzo_line = 204
+source = "src/Algebra/Cones.jl"
+teocalli = ""
+cited = true
+cited_as = "cone-3mrph-triangle"
+
+[[entry]]
+kenzo = "CONE-EFHM"
+kenzo_file = "src/cones.lisp"
+kenzo_line = 226
+source = "src/Algebra/Cones.jl"
+teocalli = ""
+cited = true
+cited_as = "cone-efhm"
+
+[[entry]]
+kenzo = "PHI"
+kenzo_file = "src/eilenberg-zilber.lisp"
+kenzo_line = 268
+source = "src/Algebra/Cones.jl"
+teocalli = ""
+cited = true
+cited_as = "phi"
+
+[[entry]]
+kenzo = "RBCC"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 362
+source = "src/Algebra/Cones.jl"
+teocalli = ""
+cited = true
+cited_as = "rbcc"
+
+[[entry]]
+kenzo = "SEARCH-EFHM"
+kenzo_file = "src/anromero/cylinders.lisp"
+kenzo_line = 355
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "search-efhm"
+
+[[entry]]
+kenzo = "N-MRPH"
+kenzo_file = "src/chcm-elementary-op.lisp"
+kenzo_line = 151
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "n-mrph"
+
+[[entry]]
+kenzo = "SEARCH-EFHM"
+kenzo_file = "src/cl-space-efhm.lisp"
+kenzo_line = 450
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "search-efhm"
+
+[[entry]]
+kenzo = "SEARCH-EFHM"
+kenzo_file = "src/cones.lisp"
+kenzo_line = 260
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "search-efhm"
+
+[[entry]]
+kenzo = "SEARCH-EFHM"
+kenzo_file = "src/disk-pasting.lisp"
+kenzo_line = 259
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "search-efhm"
+
+[[entry]]
+kenzo = "SEARCH-EFHM"
+kenzo_file = "src/eilenberg-zilber.lisp"
+kenzo_line = 363
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "search-efhm"
+
+[[entry]]
+kenzo = "SEARCH-EFHM"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 321
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "search-efhm"
+
+[[entry]]
+kenzo = "SEARCH-EFHM"
+kenzo_file = "src/lp-space-efhm.lisp"
+kenzo_line = 449
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "search-efhm"
+
+[[entry]]
+kenzo = "SEARCH-EFHM"
+kenzo_file = "src/pushout/Pushout.lisp"
+kenzo_line = 320
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "search-efhm"
+
+[[entry]]
+kenzo = "CONE-BASIS2"
+kenzo_file = "src/pushout/cones2.lisp"
+kenzo_line = 22
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "cone-basis2"
+
+[[entry]]
+kenzo = "CONE-CMBN-SPLIT2"
+kenzo_file = "src/pushout/cones2.lisp"
+kenzo_line = 41
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "cone-cmbn-split2"
+
+[[entry]]
+kenzo = "CMBN-CON02"
+kenzo_file = "src/pushout/cones2.lisp"
+kenzo_line = 63
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "cmbn-con02"
+
+[[entry]]
+kenzo = "CONE-2CMBN-APPEND2"
+kenzo_file = "src/pushout/cones2.lisp"
+kenzo_line = 71
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "cone-2cmbn-append2"
+
+[[entry]]
+kenzo = "CONE-2MRPH-DIAG-IMPL2"
+kenzo_file = "src/pushout/cones2.lisp"
+kenzo_line = 79
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "cone-2mrph-diag-impl2"
+
+[[entry]]
+kenzo = "cone-3mrph-triangle-impl2"
+kenzo_file = "src/pushout/cones2.lisp"
+kenzo_line = 94
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "cone-3mrph-triangle-impl2"
+
+[[entry]]
+kenzo = "CONE2"
+kenzo_file = "src/pushout/cones2.lisp"
+kenzo_line = 112
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "cone2"
+
+[[entry]]
+kenzo = "CONE-2MRPH-DIAG2"
+kenzo_file = "src/pushout/cones2.lisp"
+kenzo_line = 132
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "cone-2mrph-diag2"
+
+[[entry]]
+kenzo = "CONE-3MRPH-TRIANGLE2"
+kenzo_file = "src/pushout/cones2.lisp"
+kenzo_line = 150
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "cone-3mrph-triangle2"
+
+[[entry]]
+kenzo = "CONE2-EFHM"
+kenzo_file = "src/pushout/cones2.lisp"
+kenzo_line = 172
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "cone2-efhm"
+
+[[entry]]
+kenzo = "SEARCH-EFHM"
+kenzo_file = "src/pushout/cones2.lisp"
+kenzo_line = 206
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "search-efhm"
+
+[[entry]]
+kenzo = "SEARCH-EFHM"
+kenzo_file = "src/pushout/direct-sum.lisp"
+kenzo_line = 204
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "search-efhm"
+
+[[entry]]
+kenzo = "SEARCH-EFHM"
+kenzo_file = "src/pushout/remove-covers.lisp"
+kenzo_line = 145
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "search-efhm"
+
+[[entry]]
+kenzo = "SEARCH-EFHM"
+kenzo_file = "src/pushout/suspension2.lisp"
+kenzo_line = 131
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "search-efhm"
+
+[[entry]]
+kenzo = "HOMOLOGY"
+kenzo_file = "src/searching-homology.lisp"
+kenzo_line = 15
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "homology"
+
+[[entry]]
+kenzo = "SEARCH-EFHM"
+kenzo_file = "src/searching-homology.lisp"
+kenzo_line = 28
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "search-efhm"
+
+[[entry]]
+kenzo = "SEARCH-EFHM"
+kenzo_file = "src/serre.lisp"
+kenzo_line = 173
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "search-efhm"
+
+[[entry]]
+kenzo = "SEARCH-EFHM"
+kenzo_file = "src/suspensions.lisp"
+kenzo_line = 218
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "search-efhm"
+
+[[entry]]
+kenzo = "SEARCH-EFHM"
+kenzo_file = "src/tensor-products.lisp"
+kenzo_line = 267
+source = "src/Algebra/Cones2.jl"
+teocalli = ""
+cited = true
+cited_as = "search-efhm"
+
+[[entry]]
+kenzo = "direct-sum-gsm"
+kenzo_file = "src/pushout/direct-sum.lisp"
+kenzo_line = 24
+source = "src/Algebra/DirectSums.jl"
+teocalli = ""
+cited = true
+cited_as = "direct-sum-gsm"
+
+[[entry]]
+kenzo = "direct-sum-cmpr"
+kenzo_file = "src/pushout/direct-sum.lisp"
+kenzo_line = 54
+source = "src/Algebra/DirectSums.jl"
+teocalli = ""
+cited = true
+cited_as = "direct-sum-cmpr"
+
+[[entry]]
+kenzo = "direct-sum-basis"
+kenzo_file = "src/pushout/direct-sum.lisp"
+kenzo_line = 70
+source = "src/Algebra/DirectSums.jl"
+teocalli = ""
+cited = true
+cited_as = "direct-sum-basis"
+
+[[entry]]
+kenzo = "direct-sum-dffr"
+kenzo_file = "src/pushout/direct-sum.lisp"
+kenzo_line = 132
+source = "src/Algebra/DirectSums.jl"
+teocalli = ""
+cited = true
+cited_as = "direct-sum-dffr"
+
+[[entry]]
+kenzo = "direct-sum"
+kenzo_file = "src/pushout/direct-sum.lisp"
+kenzo_line = 147
+source = "src/Algebra/DirectSums.jl"
+teocalli = ""
+cited = true
+cited_as = "direct-sum"
+
+[[entry]]
+kenzo = "direct-sum-mrph"
+kenzo_file = "src/pushout/direct-sum.lisp"
+kenzo_line = 159
+source = "src/Algebra/DirectSums.jl"
+teocalli = ""
+cited = true
+cited_as = "direct-sum-mrph"
+
+[[entry]]
+kenzo = "direct-sum-efhm"
+kenzo_file = "src/pushout/direct-sum.lisp"
+kenzo_line = 173
+source = "src/Algebra/DirectSums.jl"
+teocalli = ""
+cited = true
+cited_as = "direct-sum-efhm"
+
+[[entry]]
+kenzo = "CHCM"
+kenzo_file = "src/chain-complexes.lisp"
+kenzo_line = 133
+source = "src/Algebra/ElementaryOps.jl"
+teocalli = "compose"
+cited = true
+cited_as = "chcm"
+
+[[entry]]
+kenzo = "MRPH"
+kenzo_file = "src/chain-complexes.lisp"
+kenzo_line = 208
+source = "src/Algebra/ElementaryOps.jl"
+teocalli = "compose"
+cited = true
+cited_as = "mrph"
+
+[[entry]]
+kenzo = "Z-CHCM"
+kenzo_file = "src/chcm-elementary-op.lisp"
+kenzo_line = 11
+source = "src/Algebra/ElementaryOps.jl"
+teocalli = "z_chain_complex"
+cited = true
+cited_as = "z-chcm"
+
+[[entry]]
+kenzo = "ZERO-MRPH"
+kenzo_file = "src/chcm-elementary-op.lisp"
+kenzo_line = 33
+source = "src/Algebra/ElementaryOps.jl"
+teocalli = "zero_morphism"
+cited = true
+cited_as = "zero-mrph"
+
+[[entry]]
+kenzo = "IDNT-MRPH"
+kenzo_file = "src/chcm-elementary-op.lisp"
+kenzo_line = 46
+source = "src/Algebra/ElementaryOps.jl"
+teocalli = "identity_morphism"
+cited = true
+cited_as = "idnt-mrph"
+
+[[entry]]
+kenzo = "OPPS"
+kenzo_file = "src/chcm-elementary-op.lisp"
+kenzo_line = 56
+source = "src/Algebra/ElementaryOps.jl"
+teocalli = "negate"
+cited = true
+cited_as = "opps"
+
+[[entry]]
+kenzo = "N-MRPH-INTR"
+kenzo_file = "src/chcm-elementary-op.lisp"
+kenzo_line = 142
+source = "src/Algebra/ElementaryOps.jl"
+teocalli = "n_morphism"
+cited = true
+cited_as = "n-mrph-intr"
+
+[[entry]]
+kenzo = "SBTR"
+kenzo_file = "src/chcm-elementary-op.lisp"
+kenzo_line = 219
+source = "src/Algebra/ElementaryOps.jl"
+teocalli = "morphism_subtract"
+cited = true
+cited_as = "sbtr"
+
+[[entry]]
+kenzo = "CHANGE-SORC-TRGT"
+kenzo_file = "src/chcm-elementary-op.lisp"
+kenzo_line = 274
+source = "src/Algebra/ElementaryOps.jl"
+teocalli = "change_source_target"
+cited = true
+cited_as = "change-sorc-trgt"
+
+[[entry]]
+kenzo = "DELTA"
+kenzo_file = "src/delta.lisp"
+kenzo_line = 173
+source = "src/Algebra/Elimination.jl"
+teocalli = ""
+cited = true
+cited_as = "delta"
+
+[[entry]]
+kenzo = "homologie"
+kenzo_file = "src/homology-groups.lisp"
+kenzo_line = 472
+source = "src/Algebra/Elimination.jl"
+teocalli = ""
+cited = true
+cited_as = "homologie"
+
+[[entry]]
+kenzo = "ENTRY"
+kenzo_file = "src/sage-interface.lisp"
+kenzo_line = 93
+source = "src/Algebra/Elimination.jl"
+teocalli = "SparseMatrix"
+cited = true
+cited_as = "entry"
+
+[[entry]]
+kenzo = "*HH*"
+kenzo_file = "src/kenzo.lisp"
+kenzo_line = 113
+source = "src/Algebra/EliminationReduction.jl"
+teocalli = "SVec"
+cited = true
+cited_as = "hh"
+
+[[entry]]
+kenzo = "*FH*"
+kenzo_file = "src/kenzo.lisp"
+kenzo_line = 114
+source = "src/Algebra/EliminationReduction.jl"
+teocalli = "SVec"
+cited = true
+cited_as = "fh"
+
+[[entry]]
+kenzo = "*HG*"
+kenzo_file = "src/kenzo.lisp"
+kenzo_line = 115
+source = "src/Algebra/EliminationReduction.jl"
+teocalli = "SVec"
+cited = true
+cited_as = "hg"
+
+[[entry]]
+kenzo = "FILTERED-CHAIN-COMPLEX"
+kenzo_file = "src/anromero/filtered-complexes.lisp"
+kenzo_line = 15
+source = "src/Algebra/FilteredComplexes.jl"
+teocalli = ""
+cited = true
+cited_as = "filtered-chain-complex"
+
+[[entry]]
+kenzo = "CHANGE-CHCM-TO-FLCC"
+kenzo_file = "src/anromero/filtered-complexes.lisp"
+kenzo_line = 67
+source = "src/Algebra/FilteredComplexes.jl"
+teocalli = ""
+cited = true
+cited_as = "change-chcm-to-flcc"
+
+[[entry]]
+kenzo = "FLIN"
+kenzo_file = "src/anromero/filtered-complexes.lisp"
+kenzo_line = 84
+source = "src/Algebra/FilteredComplexes.jl"
+teocalli = ""
+cited = true
+cited_as = "flin"
+
+[[entry]]
+kenzo = "EFF-SPSQ-BASIS-DVS"
+kenzo_file = "src/anromero/spectral-sequences.lisp"
+kenzo_line = 569
+source = "src/Algebra/FilteredComplexes.jl"
+teocalli = "er_data"
+cited = true
+cited_as = "eff-spsq-basis-dvs"
+
+[[entry]]
+kenzo = "EFF-COMPARE-SPSQ-WITH-HOMOLOGY"
+kenzo_file = "src/anromero/spectral-sequences.lisp"
+kenzo_line = 1030
+source = "src/Algebra/FilteredComplexes.jl"
+teocalli = "spectral_sequence_convergence"
+cited = true
+cited_as = "eff-compare-spsq-with-homology"
+
+[[entry]]
+kenzo = "EFF-SPSQ-CNVG"
+kenzo_file = "src/anromero/spectral-sequences.lisp"
+kenzo_line = 1081
+source = "src/Algebra/FilteredComplexes.jl"
+teocalli = ""
+cited = true
+cited_as = "eff-spsq-cnvg"
+
+[[entry]]
+kenzo = "SPSQ-GROUP"
+kenzo_file = "src/anromero/spectral-sequences.lisp"
+kenzo_line = 1230
+source = "src/Algebra/FilteredComplexes.jl"
+teocalli = ""
+cited = true
+cited_as = "spsq-group"
+
+[[entry]]
+kenzo = "CHCM-HOMOLOGY-FORMAT"
+kenzo_file = "src/anromero/homotopy.lisp"
+kenzo_line = 162
+source = "src/Algebra/Homology.jl"
+teocalli = ""
+cited = true
+cited_as = "chcm-homology-format"
+
+[[entry]]
+kenzo = "chcm-homology"
+kenzo_file = "src/homology-groups.lisp"
+kenzo_line = 589
+source = "src/Algebra/Homology.jl"
+teocalli = ""
+cited = true
+cited_as = "chcm-homology"
+
+[[entry]]
+kenzo = "chcm-homology-gen"
+kenzo_file = "src/homology-groups.lisp"
+kenzo_line = 603
+source = "src/Algebra/Homology.jl"
+teocalli = ""
+cited = true
+cited_as = "chcm-homology-gen"
+
+[[entry]]
+kenzo = "GMSM-COCYCLE"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 493
+source = "src/Algebra/Homology.jl"
+teocalli = "cocycle_morphism"
+cited = true
+cited_as = "gmsm-cocycle"
+
+[[entry]]
+kenzo = "CHML-CLSS"
+kenzo_file = "src/smith.lisp"
+kenzo_line = 809
+source = "src/Algebra/Homology.jl"
+teocalli = ""
+cited = true
+cited_as = "chml-clss"
+
+[[entry]]
+kenzo = "Z-WHITEHEAD"
+kenzo_file = "src/whitehead.lisp"
+kenzo_line = 67
+source = "src/Algebra/Homology.jl"
+teocalli = "cocycle_morphism"
+cited = true
+cited_as = "z-whitehead"
+
+[[entry]]
+kenzo = "CLEAN-RESULTS"
+kenzo_file = "src/chain-complexes.lisp"
+kenzo_line = 387
+source = "src/Algebra/Interning.jl"
+teocalli = "MemoTable"
+cited = true
+cited_as = "clean-results"
+
+[[entry]]
+kenzo = "MRPH-GNRT"
+kenzo_file = "src/chain-complexes.lisp"
+kenzo_line = 420
+source = "src/Algebra/Interning.jl"
+teocalli = ""
+cited = true
+cited_as = "mrph-gnrt"
+
+[[entry]]
+kenzo = "SAFE-*"
+kenzo_file = "src/finite-topological-spaces/finite-spaces-changes.lisp"
+kenzo_line = 664
+source = "src/Algebra/Interning.jl"
+teocalli = "Interner"
+cited = false
+cited_as = "safe"
+
+[[entry]]
+kenzo = "SAFE-+"
+kenzo_file = "src/finite-topological-spaces/finite-spaces-changes.lisp"
+kenzo_line = 680
+source = "src/Algebra/Interning.jl"
+teocalli = "Interner"
+cited = false
+cited_as = "safe"
+
+[[entry]]
+kenzo = "SAFE--"
+kenzo_file = "src/finite-topological-spaces/finite-spaces-changes.lisp"
+kenzo_line = 695
+source = "src/Algebra/Interning.jl"
+teocalli = "Interner"
+cited = false
+cited_as = "safe"
+
+[[entry]]
+kenzo = "+MAXIMAL-DIMENSION+"
+kenzo_file = "src/kenzo.lisp"
+kenzo_line = 68
+source = "src/Algebra/Interning.jl"
+teocalli = "MemoTable"
+cited = true
+cited_as = "+maximal-dimension+"
+
+[[entry]]
+kenzo = "CLOCK"
+kenzo_file = "src/various.lisp"
+kenzo_line = 83
+source = "src/Algebra/Interning.jl"
+teocalli = "MemoTable"
+cited = true
+cited_as = "clock"
+
+[[entry]]
+kenzo = "ECHCM-KILL-EPI-F-INTR"
+kenzo_file = "src/smith.lisp"
+kenzo_line = 474
+source = "src/Algebra/KillEpi.jl"
+teocalli = ""
+cited = true
+cited_as = "echcm-kill-epi-f-intr"
+
+[[entry]]
+kenzo = "ECHCM-WITHOUT-EPI"
+kenzo_file = "src/smith.lisp"
+kenzo_line = 630
+source = "src/Algebra/KillEpi.jl"
+teocalli = ""
+cited = true
+cited_as = "echcm-without-epi"
+
+[[entry]]
+kenzo = "ECHCM-KILL-EPI"
+kenzo_file = "src/smith.lisp"
+kenzo_line = 671
+source = "src/Algebra/KillEpi.jl"
+teocalli = ""
+cited = true
+cited_as = "echcm-kill-epi"
+
+[[entry]]
+kenzo = "KILL-EPI"
+kenzo_file = "src/smith.lisp"
+kenzo_line = 720
+source = "src/Algebra/KillEpi.jl"
+teocalli = ""
+cited = true
+cited_as = "kill-epi"
+
+[[entry]]
+kenzo = "KILL-EPIS"
+kenzo_file = "src/smith.lisp"
+kenzo_line = 739
+source = "src/Algebra/KillEpi.jl"
+teocalli = ""
+cited = true
+cited_as = "kill-epis"
+
+[[entry]]
+kenzo = "DECOMPOSITION"
+kenzo_file = "src/finite-topological-spaces/finite-spaces-homology-dvf.lisp"
+kenzo_line = 102
+source = "src/Algebra/MinimalComplex.jl"
+teocalli = ""
+cited = false
+cited_as = "decomposition"
+
+[[entry]]
+kenzo = "BUILD-MRPH"
+kenzo_file = "src/chain-complexes.lisp"
+kenzo_line = 290
+source = "src/Algebra/Morphisms.jl"
+teocalli = ""
+cited = true
+cited_as = "build-mrph"
+
+[[entry]]
+kenzo = "MRPH-CMBN"
+kenzo_file = "src/chain-complexes.lisp"
+kenzo_line = 480
+source = "src/Algebra/Morphisms.jl"
+teocalli = ""
+cited = true
+cited_as = "mrph-cmbn"
+
+[[entry]]
+kenzo = "GNRT-?"
+kenzo_file = "src/chain-complexes.lisp"
+kenzo_line = 546
+source = "src/Algebra/Morphisms.jl"
+teocalli = ""
+cited = true
+cited_as = "gnrt-?"
+
+[[entry]]
+kenzo = "CMBN-?"
+kenzo_file = "src/chain-complexes.lisp"
+kenzo_line = 584
+source = "src/Algebra/Morphisms.jl"
+teocalli = ""
+cited = true
+cited_as = "cmbn-?"
+
+[[entry]]
+kenzo = "DSTR-CHANGE-SORC-TRGT"
+kenzo_file = "src/chcm-elementary-op.lisp"
+kenzo_line = 288
+source = "src/Algebra/Perturbation.jl"
+teocalli = "PerturbationSeriesError"
+cited = true
+cited_as = "dstr-change-sorc-trgt"
+
+[[entry]]
+kenzo = "HOMOTOPY-EQUIVALENCE"
+kenzo_file = "src/classes.lisp"
+kenzo_line = 355
+source = "src/Algebra/Perturbation.jl"
+teocalli = ""
+cited = true
+cited_as = "homotopy-equivalence"
+
+[[entry]]
+kenzo = "TRIVIAL-RDCT"
+kenzo_file = "src/effective-homology.lisp"
+kenzo_line = 106
+source = "src/Algebra/Perturbation.jl"
+teocalli = "PerturbationSeriesError"
+cited = true
+cited_as = "trivial-rdct"
+
+[[entry]]
+kenzo = "BASIC-PERTURBATION-LEMMA"
+kenzo_file = "src/effective-homology.lisp"
+kenzo_line = 367
+source = "src/Algebra/Perturbation.jl"
+teocalli = ""
+cited = true
+cited_as = "basic-perturbation-lemma"
+
+[[entry]]
+kenzo = "EASY-PERTURBATION-LEMMA"
+kenzo_file = "src/effective-homology.lisp"
+kenzo_line = 415
+source = "src/Algebra/Perturbation.jl"
+teocalli = ""
+cited = true
+cited_as = "easy-perturbation-lemma"
+
+[[entry]]
+kenzo = "SPECIAL-BPL"
+kenzo_file = "src/effective-homology.lisp"
+kenzo_line = 448
+source = "src/Algebra/Perturbation.jl"
+teocalli = ""
+cited = true
+cited_as = "special-bpl"
+
+[[entry]]
+kenzo = "SPECIAL-BPL-2"
+kenzo_file = "src/effective-homology.lisp"
+kenzo_line = 479
+source = "src/Algebra/Perturbation.jl"
+teocalli = ""
+cited = true
+cited_as = "special-bpl-2"
+
+[[entry]]
+kenzo = "BPL-*-sigma"
+kenzo_file = "src/effective-homology.lisp"
+kenzo_line = 512
+source = "src/Algebra/Perturbation.jl"
+teocalli = ""
+cited = true
+cited_as = "bpl-*-sigma"
+
+[[entry]]
+kenzo = "BCC"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 268
+source = "src/Algebra/Perturbation.jl"
+teocalli = ""
+cited = true
+cited_as = "bcc"
+
+[[entry]]
+kenzo = "H"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 338
+source = "src/Algebra/Perturbation.jl"
+teocalli = ""
+cited = true
+cited_as = "h"
+
+[[entry]]
+kenzo = "BUILD-HMEQ"
+kenzo_file = "src/effective-homology.lisp"
+kenzo_line = 139
+source = "src/Algebra/Reductions.jl"
+teocalli = ""
+cited = true
+cited_as = "build-hmeq"
+
+[[entry]]
+kenzo = "PRE-CHECK-RDCT"
+kenzo_file = "src/effective-homology.lisp"
+kenzo_line = 222
+source = "src/Algebra/Reductions.jl"
+teocalli = ""
+cited = true
+cited_as = "pre-check-rdct"
+
+[[entry]]
+kenzo = "CHECK-RDCT-NO-WAIT"
+kenzo_file = "src/effective-homology.lisp"
+kenzo_line = 310
+source = "src/Algebra/Reductions.jl"
+teocalli = "reduction_failures"
+cited = true
+cited_as = "check-rdct-no-wait"
+
+[[entry]]
+kenzo = "*RDCT-LIST*"
+kenzo_file = "src/kenzo.lisp"
+kenzo_line = 101
+source = "src/Algebra/Reductions.jl"
+teocalli = "construction"
+cited = true
+cited_as = "*rdct-list*"
+
+[[entry]]
+kenzo = "*DF-FD*"
+kenzo_file = "src/kenzo.lisp"
+kenzo_line = 116
+source = "src/Algebra/Reductions.jl"
+teocalli = ""
+cited = true
+cited_as = "*df-fd*"
+
+[[entry]]
+kenzo = "*DG-GD*"
+kenzo_file = "src/kenzo.lisp"
+kenzo_line = 117
+source = "src/Algebra/Reductions.jl"
+teocalli = ""
+cited = true
+cited_as = "*dg-gd*"
+
+[[entry]]
+kenzo = "SUSPENSION-CMPR"
+kenzo_file = "src/suspensions.lisp"
+kenzo_line = 11
+source = "src/Algebra/Suspensions.jl"
+teocalli = ""
+cited = true
+cited_as = "suspension-cmpr"
+
+[[entry]]
+kenzo = "SUSPENSION-BASIS"
+kenzo_file = "src/suspensions.lisp"
+kenzo_line = 21
+source = "src/Algebra/Suspensions.jl"
+teocalli = ""
+cited = true
+cited_as = "suspension-basis"
+
+[[entry]]
+kenzo = "SUSPENSION-INTR-DFFR"
+kenzo_file = "src/suspensions.lisp"
+kenzo_line = 34
+source = "src/Algebra/Suspensions.jl"
+teocalli = ""
+cited = true
+cited_as = "suspension-intr-dffr"
+
+[[entry]]
+kenzo = "SUSPENSION"
+kenzo_file = "src/suspensions.lisp"
+kenzo_line = 51
+source = "src/Algebra/Suspensions.jl"
+teocalli = ""
+cited = true
+cited_as = "suspension"
+
+[[entry]]
+kenzo = "SUSPENSION-1"
+kenzo_file = "src/suspensions.lisp"
+kenzo_line = 60
+source = "src/Algebra/Suspensions.jl"
+teocalli = ""
+cited = true
+cited_as = "suspension-1"
+
+[[entry]]
+kenzo = "SUSPENSION-INTR-CPRD"
+kenzo_file = "src/suspensions.lisp"
+kenzo_line = 75
+source = "src/Algebra/Suspensions.jl"
+teocalli = ""
+cited = true
+cited_as = "suspension-intr-cprd"
+
+[[entry]]
+kenzo = "SUSPENSION-INTR"
+kenzo_file = "src/suspensions.lisp"
+kenzo_line = 153
+source = "src/Algebra/Suspensions.jl"
+teocalli = ""
+cited = true
+cited_as = "suspension-intr"
+
+[[entry]]
+kenzo = "F"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 304
+source = "src/Algebra/Suspensions2.jl"
+teocalli = ""
+cited = true
+cited_as = "f"
+
+[[entry]]
+kenzo = "G"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 321
+source = "src/Algebra/Suspensions2.jl"
+teocalli = ""
+cited = true
+cited_as = "g"
+
+[[entry]]
+kenzo = "suspension2-basis"
+kenzo_file = "src/pushout/suspension2.lisp"
+kenzo_line = 20
+source = "src/Algebra/Suspensions2.jl"
+teocalli = ""
+cited = true
+cited_as = "suspension2-basis"
+
+[[entry]]
+kenzo = "suspension2-intr-dffr"
+kenzo_file = "src/pushout/suspension2.lisp"
+kenzo_line = 31
+source = "src/Algebra/Suspensions2.jl"
+teocalli = ""
+cited = true
+cited_as = "suspension2-intr-dffr"
+
+[[entry]]
+kenzo = "SUSPENSION2"
+kenzo_file = "src/pushout/suspension2.lisp"
+kenzo_line = 51
+source = "src/Algebra/Suspensions2.jl"
+teocalli = ""
+cited = true
+cited_as = "suspension2"
+
+[[entry]]
+kenzo = "SUSPENSION2-INTR"
+kenzo_file = "src/pushout/suspension2.lisp"
+kenzo_line = 66
+source = "src/Algebra/Suspensions2.jl"
+teocalli = ""
+cited = true
+cited_as = "suspension2-intr"
+
+[[entry]]
+kenzo = "CS-HAT-T-U"
+kenzo_file = "src/cl-space-efhm.lisp"
+kenzo_line = 123
+source = "src/Algebra/TensorProducts.jl"
+teocalli = "tensor_product"
+cited = true
+cited_as = "cs-hat-t-u"
+
+[[entry]]
+kenzo = "TNPR"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 475
+source = "src/Algebra/TensorProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "tnpr"
+
+[[entry]]
+kenzo = "GNRT1"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 481
+source = "src/Algebra/TensorProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "gnrt1"
+
+[[entry]]
+kenzo = "DEGR2"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 484
+source = "src/Algebra/TensorProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "degr2"
+
+[[entry]]
+kenzo = "GNRT2"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 487
+source = "src/Algebra/TensorProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "gnrt2"
+
+[[entry]]
+kenzo = "2CMBN-TNPR"
+kenzo_file = "src/tensor-products.lisp"
+kenzo_line = 26
+source = "src/Algebra/TensorProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "2cmbn-tnpr"
+
+[[entry]]
+kenzo = "TNSR-PRDC-CMPR"
+kenzo_file = "src/tensor-products.lisp"
+kenzo_line = 53
+source = "src/Algebra/TensorProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "tnsr-prdc-cmpr"
+
+[[entry]]
+kenzo = "TNSR-PRDC-BASIS"
+kenzo_file = "src/tensor-products.lisp"
+kenzo_line = 78
+source = "src/Algebra/TensorProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "tnsr-prdc-basis"
+
+[[entry]]
+kenzo = "TNSR-PRDC-INTR-DFFR"
+kenzo_file = "src/tensor-products.lisp"
+kenzo_line = 115
+source = "src/Algebra/TensorProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "tnsr-prdc-intr-dffr"
+
+[[entry]]
+kenzo = "TNSR-PRDC"
+kenzo_file = "src/tensor-products.lisp"
+kenzo_line = 155
+source = "src/Algebra/TensorProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "tnsr-prdc"
+
+[[entry]]
+kenzo = "TNSR-PRDC-INTR"
+kenzo_file = "src/tensor-products.lisp"
+kenzo_line = 185
+source = "src/Algebra/TensorProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "tnsr-prdc-intr"
+
+[[entry]]
+kenzo = "ADMISSIBLE"
+kenzo_file = "src/finite-topological-spaces/finite-spaces-class.lisp"
+kenzo_line = 547
+source = "src/Algebra/VectorFields.jl"
+teocalli = ""
+cited = true
+cited_as = "admissible"
+
+[[entry]]
+kenzo = "pivot"
+kenzo_file = "src/homology-groups.lisp"
+kenzo_line = 359
+source = "src/Algebra/VectorFields.jl"
+teocalli = "m_vf"
+cited = true
+cited_as = "pivot"
+
+[[entry]]
+kenzo = "M-VF-HARD"
+kenzo_file = "src/vf-order.lisp"
+kenzo_line = 158
+source = "src/Algebra/VectorFields.jl"
+teocalli = ""
+cited = true
+cited_as = "m-vf-hard"
+
+[[entry]]
+kenzo = "M-VF"
+kenzo_file = "src/vf-order.lisp"
+kenzo_line = 194
+source = "src/Algebra/VectorFields.jl"
+teocalli = ""
+cited = true
+cited_as = "m-vf"
+
+[[entry]]
+kenzo = "CONTROL"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 161
+source = "src/Batch/Backends.jl"
+teocalli = "control_dir"
+cited = false
+cited_as = "control"
+
+[[entry]]
+kenzo = "SS"
+kenzo_file = "src/anromero/spectral-sequences.lisp"
+kenzo_line = 1476
+source = "src/Batch/Schedulers.jl"
+teocalli = "slurm_time_seconds"
+cited = false
+cited_as = "ss"
+
+[[entry]]
+kenzo = "CYLINDER"
+kenzo_file = "src/anromero/cylinders.lisp"
+kenzo_line = 232
+source = "src/Constructions.jl"
+teocalli = ""
+cited = true
+cited_as = "cylinder"
+
+[[entry]]
+kenzo = "CRTS-PRDC"
+kenzo_file = "src/cartesian-products.lisp"
+kenzo_line = 204
+source = "src/Constructions.jl"
+teocalli = "product_space"
+cited = true
+cited_as = "crts-prdc"
+
+[[entry]]
+kenzo = "EILENBERG-ZILBER"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 836
+source = "src/Constructions.jl"
+teocalli = "product_space"
+cited = true
+cited_as = "eilenberg-zilber"
+
+[[entry]]
+kenzo = "pushout-efhm"
+kenzo_file = "src/pushout/Pushout.lisp"
+kenzo_line = 176
+source = "src/Constructions.jl"
+teocalli = "pushout_space"
+cited = true
+cited_as = "pushout-efhm"
+
+[[entry]]
+kenzo = "wedge"
+kenzo_file = "src/pushout/Pushout.lisp"
+kenzo_line = 332
+source = "src/Constructions.jl"
+teocalli = ""
+cited = true
+cited_as = "wedge"
+
+[[entry]]
+kenzo = "GROUP"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 74
+source = "src/Covers.jl"
+teocalli = ""
+cited = true
+cited_as = "group"
+
+[[entry]]
+kenzo = "HOPF"
+kenzo_file = "src/algebras.lisp"
+kenzo_line = 88
+source = "src/DeckAction.jl"
+teocalli = ""
+cited = true
+cited_as = "hopf"
+
+[[entry]]
+kenzo = "SHOW"
+kenzo_file = "src/finite-topological-spaces/finite-spaces-class.lisp"
+kenzo_line = 178
+source = "src/DeckAction.jl"
+teocalli = ""
+cited = true
+cited_as = "show"
+
+[[entry]]
+kenzo = "EILENBERG-MOORE-SPECTRAL-SEQUENCE"
+kenzo_file = "src/anromero/spectral-sequences.lisp"
+kenzo_line = 1693
+source = "src/EilenbergMoorePages.jl"
+teocalli = ""
+cited = true
+cited_as = "eilenberg-moore-spectral-sequence"
+
+[[entry]]
+kenzo = "MOORE"
+kenzo_file = "src/special-smsts.lisp"
+kenzo_line = 403
+source = "src/EilenbergMoorePages.jl"
+teocalli = ""
+cited = true
+cited_as = "moore"
+
+[[entry]]
+kenzo = "CORE"
+kenzo_file = "src/finite-topological-spaces/finite-spaces-point-reductions.lisp"
+kenzo_line = 200
+source = "src/Facets.jl"
+teocalli = ""
+cited = true
+cited_as = "core"
+
+[[entry]]
+kenzo = "COMPUTE-HOMOTOPY-Z-XSLT"
+kenzo_file = "src/anromero/homotopy.lisp"
+kenzo_line = 213
+source = "src/Homotopy.jl"
+teocalli = ""
+cited = true
+cited_as = "compute-homotopy-z-xslt"
+
+[[entry]]
+kenzo = "SPLIT-COMPONENTS"
+kenzo_file = "src/anromero/homotopy.lisp"
+kenzo_line = 308
+source = "src/Homotopy.jl"
+teocalli = ""
+cited = true
+cited_as = "split-components"
+
+[[entry]]
+kenzo = "CONSTRUCT-SPACE-ITERATIVE"
+kenzo_file = "src/anromero/homotopy.lisp"
+kenzo_line = 322
+source = "src/Homotopy.jl"
+teocalli = ""
+cited = true
+cited_as = "construct-space-iterative"
+
+[[entry]]
+kenzo = "COMPUTE-HOMOTOPY2-XSLT"
+kenzo_file = "src/anromero/homotopy.lisp"
+kenzo_line = 386
+source = "src/Homotopy.jl"
+teocalli = ""
+cited = true
+cited_as = "compute-homotopy2-xslt"
+
+[[entry]]
+kenzo = "COMPUTE-HOMOTOPY"
+kenzo_file = "src/anromero/homotopy.lisp"
+kenzo_line = 406
+source = "src/Homotopy.jl"
+teocalli = ""
+cited = true
+cited_as = "compute-homotopy"
+
+[[entry]]
+kenzo = "HOMOTOPY-LIST"
+kenzo_file = "src/anromero/homotopy.lisp"
+kenzo_line = 432
+source = "src/Homotopy.jl"
+teocalli = ""
+cited = true
+cited_as = "homotopy-list"
+
+[[entry]]
+kenzo = "K-ZP"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 1189
+source = "src/KPiNHomology.jl"
+teocalli = ""
+cited = true
+cited_as = "k-zp"
+
+[[entry]]
+kenzo = "K-Z"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 175
+source = "src/KPiNHomology.jl"
+teocalli = ""
+cited = true
+cited_as = "k-z"
+
+[[entry]]
+kenzo = "K-Z2"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 381
+source = "src/KPiNHomology.jl"
+teocalli = ""
+cited = true
+cited_as = "k-z2"
+
+[[entry]]
+kenzo = "KAN"
+kenzo_file = "src/classes.lisp"
+kenzo_line = 652
+source = "src/LoopHomology.jl"
+teocalli = ""
+cited = true
+cited_as = "kan"
+
+[[entry]]
+kenzo = "KAN"
+kenzo_file = "src/kan.lisp"
+kenzo_line = 11
+source = "src/LoopHomology.jl"
+teocalli = ""
+cited = true
+cited_as = "kan"
+
+[[entry]]
+kenzo = "LOOP-SPACE"
+kenzo_file = "src/loop-spaces.lisp"
+kenzo_line = 314
+source = "src/LoopHomology.jl"
+teocalli = ""
+cited = true
+cited_as = "loop-space"
+
+[[entry]]
+kenzo = "LOOP-SPACE-EFHM"
+kenzo_file = "src/lp-space-efhm.lisp"
+kenzo_line = 441
+source = "src/LoopHomology.jl"
+teocalli = ""
+cited = true
+cited_as = "loop-space-efhm"
+
+[[entry]]
+kenzo = "R-PROJ-SPACE"
+kenzo_file = "src/special-smsts.lisp"
+kenzo_line = 472
+source = "src/NamedSpaces.jl"
+teocalli = "rp"
+cited = true
+cited_as = "r-proj-space"
+
+[[entry]]
+kenzo = "*BC*"
+kenzo_file = "src/kenzo.lisp"
+kenzo_line = 121
+source = "src/Pi1/EdgePath.jl"
+teocalli = "EDGEPATH_CONSTRUCTION"
+cited = false
+cited_as = "bc"
+
+[[entry]]
+kenzo = "*TC*"
+kenzo_file = "src/kenzo.lisp"
+kenzo_line = 120
+source = "src/Pi1/ToddCoxeter.jl"
+teocalli = "tc_new!"
+cited = false
+cited_as = "tc"
+
+[[entry]]
+kenzo = "tnpr-flin"
+kenzo_file = "src/anromero/filtered-complexes.lisp"
+kenzo_line = 802
+source = "src/SerrePages.jl"
+teocalli = ""
+cited = true
+cited_as = "tnpr-flin"
+
+[[entry]]
+kenzo = "SERRE-SPECTRAL-SEQUENCE-FIBRATION"
+kenzo_file = "src/anromero/spectral-sequences.lisp"
+kenzo_line = 1621
+source = "src/SerrePages.jl"
+teocalli = ""
+cited = true
+cited_as = "serre-spectral-sequence-fibration"
+
+[[entry]]
+kenzo = "SERRE-WHITEHEAD-FIBRATION"
+kenzo_file = "src/anromero/spectral-sequences.lisp"
+kenzo_line = 1648
+source = "src/SerrePages.jl"
+teocalli = "SerreFibration"
+cited = true
+cited_as = "serre-whitehead-fibration"
+
+[[entry]]
+kenzo = "FIBRATION-TOTAL"
+kenzo_file = "src/fibrations.lisp"
+kenzo_line = 58
+source = "src/SerrePages.jl"
+teocalli = ""
+cited = true
+cited_as = "fibration-total"
+
+[[entry]]
+kenzo = "TWISTED-CRTS-PRDC"
+kenzo_file = "src/ls-twisted-products.lisp"
+kenzo_line = 99
+source = "src/SerrePages.jl"
+teocalli = ""
+cited = true
+cited_as = "twisted-crts-prdc"
+
+[[entry]]
+kenzo = "CRTS-CONTRACTION"
+kenzo_file = "src/ls-twisted-products.lisp"
+kenzo_line = 361
+source = "src/SerrePages.jl"
+teocalli = ""
+cited = true
+cited_as = "crts-contraction"
+
+[[entry]]
+kenzo = "FIBRATION-TOTAL-EFHM"
+kenzo_file = "src/serre.lisp"
+kenzo_line = 166
+source = "src/SerrePages.jl"
+teocalli = ""
+cited = true
+cited_as = "fibration-total-efhm"
+
+[[entry]]
+kenzo = "EXTRACT-COMMON-DGOP"
+kenzo_file = "src/cartesian-products.lisp"
+kenzo_line = 24
+source = "src/Simplicial/CartesianProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "extract-common-dgop"
+
+[[entry]]
+kenzo = "2ABSM-ACRPR"
+kenzo_file = "src/cartesian-products.lisp"
+kenzo_line = 37
+source = "src/Simplicial/CartesianProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "2absm-acrpr"
+
+[[entry]]
+kenzo = "CRTS-PRDC-CMPR"
+kenzo_file = "src/cartesian-products.lisp"
+kenzo_line = 50
+source = "src/Simplicial/CartesianProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "crts-prdc-cmpr"
+
+[[entry]]
+kenzo = "CRTS-PRDC-BASIS"
+kenzo_file = "src/cartesian-products.lisp"
+kenzo_line = 83
+source = "src/Simplicial/CartesianProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "crts-prdc-basis"
+
+[[entry]]
+kenzo = "CRTS-PRDC-FACE"
+kenzo_file = "src/cartesian-products.lisp"
+kenzo_line = 131
+source = "src/Simplicial/CartesianProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "crts-prdc-face"
+
+[[entry]]
+kenzo = "CRTS-PRDC-FACE*"
+kenzo_file = "src/cartesian-products.lisp"
+kenzo_line = 168
+source = "src/Simplicial/CartesianProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "crts-prdc-face"
+
+[[entry]]
+kenzo = "MASK"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 50
+source = "src/Simplicial/CartesianProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "mask"
+
+[[entry]]
+kenzo = "FACE"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 709
+source = "src/Simplicial/CartesianProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "face"
+
+[[entry]]
+kenzo = "CRPR"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 752
+source = "src/Simplicial/CartesianProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "crpr"
+
+[[entry]]
+kenzo = "DGOP1"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 775
+source = "src/Simplicial/CartesianProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "dgop1"
+
+[[entry]]
+kenzo = "GMSM1"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 778
+source = "src/Simplicial/CartesianProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "gmsm1"
+
+[[entry]]
+kenzo = "DGOP2"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 781
+source = "src/Simplicial/CartesianProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "dgop2"
+
+[[entry]]
+kenzo = "GMSM2"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 784
+source = "src/Simplicial/CartesianProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "gmsm2"
+
+[[entry]]
+kenzo = "REMOVE-BIT"
+kenzo_file = "src/simplicial-sets.lisp"
+kenzo_line = 315
+source = "src/Simplicial/CartesianProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "remove-bit"
+
+[[entry]]
+kenzo = "1DLOP-DGOP"
+kenzo_file = "src/simplicial-sets.lisp"
+kenzo_line = 334
+source = "src/Simplicial/CartesianProducts.jl"
+teocalli = "ProductSimplex"
+cited = true
+cited_as = "1dlop-dgop"
+
+[[entry]]
+kenzo = "A-FACE4"
+kenzo_file = "src/simplicial-sets.lisp"
+kenzo_line = 369
+source = "src/Simplicial/CartesianProducts.jl"
+teocalli = "ProductSimplex"
+cited = true
+cited_as = "a-face4"
+
+[[entry]]
+kenzo = "CS-HAT-U-U"
+kenzo_file = "src/cl-space-efhm.lisp"
+kenzo_line = 11
+source = "src/Simplicial/ClSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "cs-hat-u-u"
+
+[[entry]]
+kenzo = "CS-HAT-RIGHT-PERTURBATION-INTR"
+kenzo_file = "src/cl-space-efhm.lisp"
+kenzo_line = 23
+source = "src/Simplicial/ClSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "cs-hat-right-perturbation-intr"
+
+[[entry]]
+kenzo = "CS-HAT-RIGHT-PERTURBATION"
+kenzo_file = "src/cl-space-efhm.lisp"
+kenzo_line = 71
+source = "src/Simplicial/ClSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "cs-hat-right-perturbation-intr"
+
+[[entry]]
+kenzo = "CS-HAT-LEFT-PERTURBATION"
+kenzo_file = "src/cl-space-efhm.lisp"
+kenzo_line = 102
+source = "src/Simplicial/ClSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "cs-hat-left-perturbation"
+
+[[entry]]
+kenzo = "CS-LEFT-HMEQ-HAT"
+kenzo_file = "src/cl-space-efhm.lisp"
+kenzo_line = 141
+source = "src/Simplicial/ClSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "cs-left-hmeq-hat"
+
+[[entry]]
+kenzo = "CS-PRE-LEFT-HMEQ-LEFT-REDUCTION"
+kenzo_file = "src/cl-space-efhm.lisp"
+kenzo_line = 289
+source = "src/Simplicial/ClSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "cs-pre-left-hmeq-left-reduction"
+
+[[entry]]
+kenzo = "CS-LEFT-HMEQ-LEFT-REDUCTION"
+kenzo_file = "src/cl-space-efhm.lisp"
+kenzo_line = 299
+source = "src/Simplicial/ClSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "cs-left-hmeq-left-reduction"
+
+[[entry]]
+kenzo = "CS-LEFT-HMEQ-RIGHT-REDUCTION"
+kenzo_file = "src/cl-space-efhm.lisp"
+kenzo_line = 416
+source = "src/Simplicial/ClSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "cs-left-hmeq-right-reduction"
+
+[[entry]]
+kenzo = "CS-LEFT-HMEQ"
+kenzo_file = "src/cl-space-efhm.lisp"
+kenzo_line = 433
+source = "src/Simplicial/ClSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "cs-left-hmeq"
+
+[[entry]]
+kenzo = "CLASSIFYING-SPACE-EFHM"
+kenzo_file = "src/cl-space-efhm.lisp"
+kenzo_line = 442
+source = "src/Simplicial/ClSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "classifying-space-efhm"
+
+[[entry]]
+kenzo = "AB-SIMPLICIAL-GROUP"
+kenzo_file = "src/classes.lisp"
+kenzo_line = 672
+source = "src/Simplicial/ClSpaceEfhm.jl"
+teocalli = "classifying_space"
+cited = true
+cited_as = "ab-simplicial-group"
+
+[[entry]]
+kenzo = "GBAR"
+kenzo_file = "src/classifying-spaces.lisp"
+kenzo_line = 121
+source = "src/Simplicial/ClSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "gbar"
+
+[[entry]]
+kenzo = "CLASSIFYING-SPACE"
+kenzo_file = "src/classifying-spaces.lisp"
+kenzo_line = 217
+source = "src/Simplicial/ClSpaceEfhm.jl"
+teocalli = "classifying_space"
+cited = true
+cited_as = "classifying-space"
+
+[[entry]]
+kenzo = "SMGR-FIBRATION"
+kenzo_file = "src/cs-twisted-products.lisp"
+kenzo_line = 18
+source = "src/Simplicial/ClSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "smgr-fibration"
+
+[[entry]]
+kenzo = "SMGR-CRTS-CONTRACTION"
+kenzo_file = "src/cs-twisted-products.lisp"
+kenzo_line = 54
+source = "src/Simplicial/ClSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "smgr-crts-contraction"
+
+[[entry]]
+kenzo = "SMGR-TNPR-CONTRACTION"
+kenzo_file = "src/cs-twisted-products.lisp"
+kenzo_line = 66
+source = "src/Simplicial/ClSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "smgr-tnpr-contraction"
+
+[[entry]]
+kenzo = "SIMPLICIAL-GROUP"
+kenzo_file = "src/classes.lisp"
+kenzo_line = 668
+source = "src/Simplicial/ClassifyingSpaces.jl"
+teocalli = "classifying_space_set"
+cited = true
+cited_as = "simplicial-group"
+
+[[entry]]
+kenzo = "NORMALIZE-GBAR"
+kenzo_file = "src/classifying-spaces.lisp"
+kenzo_line = 32
+source = "src/Simplicial/ClassifyingSpaces.jl"
+teocalli = ""
+cited = true
+cited_as = "normalize-gbar"
+
+[[entry]]
+kenzo = "UNNORMALIZE-GBAR"
+kenzo_file = "src/classifying-spaces.lisp"
+kenzo_line = 89
+source = "src/Simplicial/ClassifyingSpaces.jl"
+teocalli = ""
+cited = true
+cited_as = "unnormalize-gbar"
+
+[[entry]]
+kenzo = "CLASSIFYING-SPACE-CMPR"
+kenzo_file = "src/classifying-spaces.lisp"
+kenzo_line = 135
+source = "src/Simplicial/ClassifyingSpaces.jl"
+teocalli = ""
+cited = true
+cited_as = "classifying-space-cmpr"
+
+[[entry]]
+kenzo = "CLASSIFYING-SPACE-FACE"
+kenzo_file = "src/classifying-spaces.lisp"
+kenzo_line = 186
+source = "src/Simplicial/ClassifyingSpaces.jl"
+teocalli = "classifying_space_face"
+cited = true
+cited_as = "classifying-space-face"
+
+[[entry]]
+kenzo = "FIBRATION-KFLL"
+kenzo_file = "src/fibrations.lisp"
+kenzo_line = 81
+source = "src/Simplicial/ClassifyingSpaces.jl"
+teocalli = "ClassifyingSimplex"
+cited = true
+cited_as = "fibration-kfll"
+
+[[entry]]
+kenzo = "ABSM"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 663
+source = "src/Simplicial/ClassifyingSpaces.jl"
+teocalli = ""
+cited = true
+cited_as = "absm"
+
+[[entry]]
+kenzo = "GRIN"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 862
+source = "src/Simplicial/ClassifyingSpaces.jl"
+teocalli = "ClassifyingSimplex"
+cited = true
+cited_as = "grin"
+
+[[entry]]
+kenzo = "SMGR-KFLL"
+kenzo_file = "src/simplicial-groups.lisp"
+kenzo_line = 169
+source = "src/Simplicial/ClassifyingSpaces.jl"
+teocalli = "ClassifyingSimplex"
+cited = true
+cited_as = "smgr-kfll"
+
+[[entry]]
+kenzo = "ZP-FUNDAMENTAL-GMSM"
+kenzo_file = "src/anromero/fundamental-classes.lisp"
+kenzo_line = 13
+source = "src/Simplicial/CocycleTwisting.jl"
+teocalli = ""
+cited = true
+cited_as = "zp-fundamental-gmsm"
+
+[[entry]]
+kenzo = "ZP-COCYCLE-GBAR"
+kenzo_file = "src/anromero/fundamental-classes.lisp"
+kenzo_line = 29
+source = "src/Simplicial/CocycleTwisting.jl"
+teocalli = ""
+cited = true
+cited_as = "zp-cocycle-gbar"
+
+[[entry]]
+kenzo = "ZP-COCYCLE-GBAR-HEAD"
+kenzo_file = "src/anromero/fundamental-classes.lisp"
+kenzo_line = 82
+source = "src/Simplicial/CocycleTwisting.jl"
+teocalli = "cocycle_gbar_head"
+cited = true
+cited_as = "zp-cocycle-gbar-head"
+
+[[entry]]
+kenzo = "ZP-WHITEHEAD-SINTR"
+kenzo_file = "src/anromero/fundamental-classes.lisp"
+kenzo_line = 131
+source = "src/Simplicial/CocycleTwisting.jl"
+teocalli = ""
+cited = true
+cited_as = "zp-whitehead-sintr"
+
+[[entry]]
+kenzo = "G-BAR-ABSM"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 1006
+source = "src/Simplicial/CocycleTwisting.jl"
+teocalli = "kpi_identity"
+cited = true
+cited_as = "g-bar-absm"
+
+[[entry]]
+kenzo = "Z-FUNDAMENTAL-GMSM"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 441
+source = "src/Simplicial/CocycleTwisting.jl"
+teocalli = "fundamental_geometric_simplex"
+cited = true
+cited_as = "z-fundamental-gmsm"
+
+[[entry]]
+kenzo = "INTERESTING-FACES"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 458
+source = "src/Simplicial/CocycleTwisting.jl"
+teocalli = ""
+cited = true
+cited_as = "interesting-faces"
+
+[[entry]]
+kenzo = "Z-COCYCLE-GBAR"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 523
+source = "src/Simplicial/CocycleTwisting.jl"
+teocalli = "cocycle_gbar"
+cited = true
+cited_as = "z-cocycle-gbar"
+
+[[entry]]
+kenzo = "Z-COCYCLE-GBAR-HEAD"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 568
+source = "src/Simplicial/CocycleTwisting.jl"
+teocalli = "cocycle_gbar_head"
+cited = true
+cited_as = "z-cocycle-gbar-head"
+
+[[entry]]
+kenzo = "Z2-FUNDAMENTAL-GMSM"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 608
+source = "src/Simplicial/CocycleTwisting.jl"
+teocalli = "fundamental_geometric_simplex"
+cited = true
+cited_as = "z2-fundamental-gmsm"
+
+[[entry]]
+kenzo = "Z2-COCYCLE-GBAR"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 625
+source = "src/Simplicial/CocycleTwisting.jl"
+teocalli = ""
+cited = true
+cited_as = "z2-cocycle-gbar"
+
+[[entry]]
+kenzo = "Z2-COCYCLE-GBAR-HEAD"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 679
+source = "src/Simplicial/CocycleTwisting.jl"
+teocalli = "cocycle_gbar_head"
+cited = true
+cited_as = "z2-cocycle-gbar-head"
+
+[[entry]]
+kenzo = "TW-A-SINTR3"
+kenzo_file = "src/simplicial-mrphs.lisp"
+kenzo_line = 116
+source = "src/Simplicial/CocycleTwisting.jl"
+teocalli = ""
+cited = true
+cited_as = "tw-a-sintr3"
+
+[[entry]]
+kenzo = "Z-WWHITEHEAD-SINTR"
+kenzo_file = "src/whitehead.lisp"
+kenzo_line = 15
+source = "src/Simplicial/CocycleTwisting.jl"
+teocalli = "kpi_identity"
+cited = true
+cited_as = "z-wwhitehead-sintr"
+
+[[entry]]
+kenzo = "Z-WHITEHEAD-SINTR"
+kenzo_file = "src/whitehead.lisp"
+kenzo_line = 41
+source = "src/Simplicial/CocycleTwisting.jl"
+teocalli = ""
+cited = true
+cited_as = "z-whitehead-sintr"
+
+[[entry]]
+kenzo = "Z2-WWHITEHEAD-SINTR"
+kenzo_file = "src/whitehead.lisp"
+kenzo_line = 82
+source = "src/Simplicial/CocycleTwisting.jl"
+teocalli = "kpi_identity"
+cited = true
+cited_as = "z2-wwhitehead-sintr"
+
+[[entry]]
+kenzo = "Z2-WHITEHEAD-SINTR"
+kenzo_file = "src/whitehead.lisp"
+kenzo_line = 108
+source = "src/Simplicial/CocycleTwisting.jl"
+teocalli = ""
+cited = true
+cited_as = "z2-whitehead-sintr"
+
+[[entry]]
+kenzo = "DGOP"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 666
+source = "src/Simplicial/Degeneracies.jl"
+teocalli = ""
+cited = true
+cited_as = "dgop"
+
+[[entry]]
+kenzo = "GMSM"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 669
+source = "src/Simplicial/Degeneracies.jl"
+teocalli = ""
+cited = true
+cited_as = "gmsm"
+
+[[entry]]
+kenzo = "DEGENERATE-P"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 689
+source = "src/Simplicial/Degeneracies.jl"
+teocalli = ""
+cited = true
+cited_as = "degenerate-p"
+
+[[entry]]
+kenzo = "DGOP-EXT-INT"
+kenzo_file = "src/simplicial-sets.lisp"
+kenzo_line = 12
+source = "src/Simplicial/Degeneracies.jl"
+teocalli = ""
+cited = true
+cited_as = "dgop-ext-int"
+
+[[entry]]
+kenzo = "DGOP-INT-EXT"
+kenzo_file = "src/simplicial-sets.lisp"
+kenzo_line = 26
+source = "src/Simplicial/Degeneracies.jl"
+teocalli = ""
+cited = true
+cited_as = "dgop-int-ext"
+
+[[entry]]
+kenzo = "1DGOP*DGOP"
+kenzo_file = "src/simplicial-sets.lisp"
+kenzo_line = 280
+source = "src/Simplicial/Degeneracies.jl"
+teocalli = ""
+cited = true
+cited_as = "1dgop*dgop"
+
+[[entry]]
+kenzo = "DGOP*DGOP"
+kenzo_file = "src/simplicial-sets.lisp"
+kenzo_line = 293
+source = "src/Simplicial/Degeneracies.jl"
+teocalli = ""
+cited = true
+cited_as = "dgop*dgop"
+
+[[entry]]
+kenzo = "1DGNR"
+kenzo_file = "src/simplicial-sets.lisp"
+kenzo_line = 392
+source = "src/Simplicial/Degeneracies.jl"
+teocalli = ""
+cited = true
+cited_as = "1dgnr"
+
+[[entry]]
+kenzo = "NDGNR"
+kenzo_file = "src/simplicial-sets.lisp"
+kenzo_line = 401
+source = "src/Simplicial/Degeneracies.jl"
+teocalli = ""
+cited = true
+cited_as = "ndgnr"
+
+[[entry]]
+kenzo = "DISK-PASTING-CMPR"
+kenzo_file = "src/disk-pasting.lisp"
+kenzo_line = 11
+source = "src/Simplicial/DiskPasting.jl"
+teocalli = ""
+cited = true
+cited_as = "disk-pasting-cmpr"
+
+[[entry]]
+kenzo = "DISK-PASTING-INTR-DFFR"
+kenzo_file = "src/disk-pasting.lisp"
+kenzo_line = 40
+source = "src/Simplicial/DiskPasting.jl"
+teocalli = "chain_complex_disk_pasting"
+cited = true
+cited_as = "disk-pasting-intr-dffr"
+
+[[entry]]
+kenzo = "CHCM-DISK-PASTING"
+kenzo_file = "src/disk-pasting.lisp"
+kenzo_line = 70
+source = "src/Simplicial/DiskPasting.jl"
+teocalli = ""
+cited = true
+cited_as = "chcm-disk-pasting"
+
+[[entry]]
+kenzo = "DISK-PASTING-FACE"
+kenzo_file = "src/disk-pasting.lisp"
+kenzo_line = 94
+source = "src/Simplicial/DiskPasting.jl"
+teocalli = ""
+cited = true
+cited_as = "disk-pasting-face"
+
+[[entry]]
+kenzo = "DISK-PASTING"
+kenzo_file = "src/disk-pasting.lisp"
+kenzo_line = 123
+source = "src/Simplicial/DiskPasting.jl"
+teocalli = ""
+cited = true
+cited_as = "disk-pasting"
+
+[[entry]]
+kenzo = "MRPH-DISK-PASTING"
+kenzo_file = "src/disk-pasting.lisp"
+kenzo_line = 193
+source = "src/Simplicial/DiskPasting.jl"
+teocalli = ""
+cited = true
+cited_as = "mrph-disk-pasting"
+
+[[entry]]
+kenzo = "HMEQ-DISK-PASTING"
+kenzo_file = "src/disk-pasting.lisp"
+kenzo_line = 210
+source = "src/Simplicial/DiskPasting.jl"
+teocalli = ""
+cited = true
+cited_as = "hmeq-disk-pasting"
+
+[[entry]]
+kenzo = "BNDR"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 701
+source = "src/Simplicial/DiskPasting.jl"
+teocalli = ""
+cited = true
+cited_as = "bndr"
+
+[[entry]]
+kenzo = "CHECK-FACES"
+kenzo_file = "src/simplicial-sets.lisp"
+kenzo_line = 442
+source = "src/Simplicial/DiskPasting.jl"
+teocalli = ""
+cited = true
+cited_as = "check-faces"
+
+[[entry]]
+kenzo = "SHUFFLE-SIGN"
+kenzo_file = "src/eilenberg-zilber.lisp"
+kenzo_line = 11
+source = "src/Simplicial/EilenbergZilber.jl"
+teocalli = ""
+cited = true
+cited_as = "shuffle-sign"
+
+[[entry]]
+kenzo = "INTR-EML"
+kenzo_file = "src/eilenberg-zilber.lisp"
+kenzo_line = 24
+source = "src/Simplicial/EilenbergZilber.jl"
+teocalli = ""
+cited = true
+cited_as = "intr-eml"
+
+[[entry]]
+kenzo = "EML"
+kenzo_file = "src/eilenberg-zilber.lisp"
+kenzo_line = 74
+source = "src/Simplicial/EilenbergZilber.jl"
+teocalli = ""
+cited = true
+cited_as = "eml"
+
+[[entry]]
+kenzo = "INTR-PHI"
+kenzo_file = "src/eilenberg-zilber.lisp"
+kenzo_line = 84
+source = "src/Simplicial/EilenbergZilber.jl"
+teocalli = ""
+cited = true
+cited_as = "intr-phi"
+
+[[entry]]
+kenzo = "INTR-PHI-22"
+kenzo_file = "src/eilenberg-zilber.lisp"
+kenzo_line = 159
+source = "src/Simplicial/EilenbergZilber.jl"
+teocalli = ""
+cited = true
+cited_as = "intr-phi-22"
+
+[[entry]]
+kenzo = "INTR-PHI-2"
+kenzo_file = "src/eilenberg-zilber.lisp"
+kenzo_line = 212
+source = "src/Simplicial/EilenbergZilber.jl"
+teocalli = ""
+cited = true
+cited_as = "intr-phi-2"
+
+[[entry]]
+kenzo = "INTR-AW"
+kenzo_file = "src/eilenberg-zilber.lisp"
+kenzo_line = 280
+source = "src/Simplicial/EilenbergZilber.jl"
+teocalli = ""
+cited = true
+cited_as = "intr-aw"
+
+[[entry]]
+kenzo = "AW"
+kenzo_file = "src/eilenberg-zilber.lisp"
+kenzo_line = 327
+source = "src/Simplicial/EilenbergZilber.jl"
+teocalli = ""
+cited = true
+cited_as = "aw"
+
+[[entry]]
+kenzo = "EZ"
+kenzo_file = "src/eilenberg-zilber.lisp"
+kenzo_line = 345
+source = "src/Simplicial/EilenbergZilber.jl"
+teocalli = ""
+cited = true
+cited_as = "ez"
+
+[[entry]]
+kenzo = "LEFT-CRTS-PRDC-EFHM"
+kenzo_file = "src/eilenberg-zilber.lisp"
+kenzo_line = 355
+source = "src/Simplicial/EilenbergZilber.jl"
+teocalli = ""
+cited = true
+cited_as = "left-crts-prdc-efhm"
+
+[[entry]]
+kenzo = "contains"
+kenzo_file = "src/anromero/persistent-homology.lisp"
+kenzo_line = 436
+source = "src/Simplicial/InputModels.jl"
+teocalli = "spanning_completion!"
+cited = false
+cited_as = "contains"
+
+[[entry]]
+kenzo = "BUILD-FINITE-SS"
+kenzo_file = "src/special-smsts.lisp"
+kenzo_line = 221
+source = "src/Simplicial/InputModels.jl"
+teocalli = ""
+cited = true
+cited_as = "build-finite-ss"
+
+[[entry]]
+kenzo = "AB-GROUP"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 90
+source = "src/Simplicial/KPiN.jl"
+teocalli = "cyclic_group_set"
+cited = true
+cited_as = "ab-group"
+
+[[entry]]
+kenzo = "*GROUP-LIST*"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 111
+source = "src/Simplicial/KPiN.jl"
+teocalli = "cyclic_group_set"
+cited = true
+cited_as = "*group-list*"
+
+[[entry]]
+kenzo = "CYCLICGROUP"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 700
+source = "src/Simplicial/KPiN.jl"
+teocalli = "cyclic_group_set"
+cited = true
+cited_as = "cyclicgroup"
+
+[[entry]]
+kenzo = "SLOT-UNBOUND"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 715
+source = "src/Simplicial/KPiN.jl"
+teocalli = "group_algebra"
+cited = true
+cited_as = "slot-unbound"
+
+[[entry]]
+kenzo = "K-G-1-CMPR"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 922
+source = "src/Simplicial/KPiN.jl"
+teocalli = "cyclic_group_set"
+cited = true
+cited_as = "k-g-1-cmpr"
+
+[[entry]]
+kenzo = "K-G-1-BASIS"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 936
+source = "src/Simplicial/KPiN.jl"
+teocalli = "cyclic_group_set"
+cited = true
+cited_as = "k-g-1-basis"
+
+[[entry]]
+kenzo = "K-G-1-FACE"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 967
+source = "src/Simplicial/KPiN.jl"
+teocalli = "cyclic_group_set"
+cited = true
+cited_as = "k-g-1-face"
+
+[[entry]]
+kenzo = "G-ABSM-BAR"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 990
+source = "src/Simplicial/KPiN.jl"
+teocalli = "g_bar_abstract_simplex"
+cited = true
+cited_as = "g-absm-bar"
+
+[[entry]]
+kenzo = "K-G-1-GRML"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 1024
+source = "src/Simplicial/KPiN.jl"
+teocalli = "cyclic_group_set"
+cited = true
+cited_as = "k-g-1-grml"
+
+[[entry]]
+kenzo = "K-G-1-GRIN"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 1055
+source = "src/Simplicial/KPiN.jl"
+teocalli = "cyclic_group_set"
+cited = true
+cited_as = "k-g-1-grin"
+
+[[entry]]
+kenzo = "K-G-1"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 1067
+source = "src/Simplicial/KPiN.jl"
+teocalli = "cyclic_group_set"
+cited = true
+cited_as = "k-g-1"
+
+[[entry]]
+kenzo = "RDCT"
+kenzo_file = "src/effective-homology.lisp"
+kenzo_line = 28
+source = "src/Simplicial/KPiN.jl"
+teocalli = "KSpace"
+cited = true
+cited_as = "rdct"
+
+[[entry]]
+kenzo = "SLOT-UNBOUND"
+kenzo_file = "src/finite-topological-spaces/finite-spaces-class.lisp"
+kenzo_line = 461
+source = "src/Simplicial/KPiN.jl"
+teocalli = "group_algebra"
+cited = true
+cited_as = "slot-unbound"
+
+[[entry]]
+kenzo = "K-Z-1-CMPR"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 11
+source = "src/Simplicial/KPiN.jl"
+teocalli = ""
+cited = true
+cited_as = "k-z-1-cmpr"
+
+[[entry]]
+kenzo = "K-Z-1-FACE"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 23
+source = "src/Simplicial/KPiN.jl"
+teocalli = "kz1_face"
+cited = true
+cited_as = "k-z-1-face"
+
+[[entry]]
+kenzo = "Z-ABSM-BAR"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 48
+source = "src/Simplicial/KPiN.jl"
+teocalli = ""
+cited = true
+cited_as = "z-absm-bar"
+
+[[entry]]
+kenzo = "Z-BAR-ABSM"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 64
+source = "src/Simplicial/KPiN.jl"
+teocalli = ""
+cited = true
+cited_as = "z-bar-absm"
+
+[[entry]]
+kenzo = "K-Z-1-GRML"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 82
+source = "src/Simplicial/KPiN.jl"
+teocalli = "em_z1_group_multiplication"
+cited = true
+cited_as = "k-z-1-grml"
+
+[[entry]]
+kenzo = "K-Z-1-GRIN"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 111
+source = "src/Simplicial/KPiN.jl"
+teocalli = "kz1_grin"
+cited = true
+cited_as = "k-z-1-grin"
+
+[[entry]]
+kenzo = "K-Z-1"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 163
+source = "src/Simplicial/KPiN.jl"
+teocalli = ""
+cited = true
+cited_as = "k-z-1"
+
+[[entry]]
+kenzo = "CIRCLE"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 194
+source = "src/Simplicial/KPiN.jl"
+teocalli = ""
+cited = true
+cited_as = "circle"
+
+[[entry]]
+kenzo = "KZ1-RDCT-F-INTR"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 205
+source = "src/Simplicial/KPiN.jl"
+teocalli = "em_z1_reduction"
+cited = true
+cited_as = "kz1-rdct-f-intr"
+
+[[entry]]
+kenzo = "KZ1-RDCT-F"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 229
+source = "src/Simplicial/KPiN.jl"
+teocalli = ""
+cited = true
+cited_as = "kz1-rdct-f"
+
+[[entry]]
+kenzo = "KZ1-RDCT-G-INTR"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 239
+source = "src/Simplicial/KPiN.jl"
+teocalli = "em_z1_reduction"
+cited = true
+cited_as = "kz1-rdct-g-intr"
+
+[[entry]]
+kenzo = "KZ1-RDCT-G"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 250
+source = "src/Simplicial/KPiN.jl"
+teocalli = "em_z1_reduction"
+cited = true
+cited_as = "kz1-rdct-g-intr"
+
+[[entry]]
+kenzo = "KZ1-RDCT-H-INTR"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 261
+source = "src/Simplicial/KPiN.jl"
+teocalli = "em_z1_reduction"
+cited = true
+cited_as = "kz1-rdct-h-intr"
+
+[[entry]]
+kenzo = "KZ1-RDCT-H"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 294
+source = "src/Simplicial/KPiN.jl"
+teocalli = "em_z1_reduction"
+cited = true
+cited_as = "kz1-rdct-h-intr"
+
+[[entry]]
+kenzo = "KZ1-RDCT"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 305
+source = "src/Simplicial/KPiN.jl"
+teocalli = ""
+cited = true
+cited_as = "kz1-rdct"
+
+[[entry]]
+kenzo = "KZ1-EFHM"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 314
+source = "src/Simplicial/KPiN.jl"
+teocalli = ""
+cited = true
+cited_as = "kz1-efhm"
+
+[[entry]]
+kenzo = "K-Z2-1-GRML-INTR"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 326
+source = "src/Simplicial/KPiN.jl"
+teocalli = "em_z2_1_group_multiplication"
+cited = true
+cited_as = "k-z2-1-grml-intr"
+
+[[entry]]
+kenzo = "K-Z2-1-GRML"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 338
+source = "src/Simplicial/KPiN.jl"
+teocalli = ""
+cited = true
+cited_as = "k-z2-1-grml"
+
+[[entry]]
+kenzo = "K-Z2-1-GRIN"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 356
+source = "src/Simplicial/KPiN.jl"
+teocalli = "k_z2_1"
+cited = true
+cited_as = "k-z2-1-grin"
+
+[[entry]]
+kenzo = "K-Z2-1"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 368
+source = "src/Simplicial/KPiN.jl"
+teocalli = ""
+cited = true
+cited_as = "k-z2-1"
+
+[[entry]]
+kenzo = "Z2-ABSM-BAR"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 389
+source = "src/Simplicial/KPiN.jl"
+teocalli = "z2_bar_abstract_simplex"
+cited = true
+cited_as = "z2-absm-bar"
+
+[[entry]]
+kenzo = "Z2-BAR-ABSM"
+kenzo_file = "src/k-pi-n.lisp"
+kenzo_line = 404
+source = "src/Simplicial/KPiN.jl"
+teocalli = "z2_bar_abstract_simplex"
+cited = true
+cited_as = "z2-bar-absm"
+
+[[entry]]
+kenzo = "GRML"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 856
+source = "src/Simplicial/KPiN.jl"
+teocalli = ""
+cited = true
+cited_as = "grml"
+
+[[entry]]
+kenzo = "SLOT-UNBOUND"
+kenzo_file = "src/searching-homology.lisp"
+kenzo_line = 36
+source = "src/Simplicial/KPiN.jl"
+teocalli = "group_algebra"
+cited = true
+cited_as = "slot-unbound"
+
+[[entry]]
+kenzo = "SMGR"
+kenzo_file = "src/simplicial-groups.lisp"
+kenzo_line = 12
+source = "src/Simplicial/KPiN.jl"
+teocalli = "bar_data"
+cited = true
+cited_as = "smgr"
+
+[[entry]]
+kenzo = "SLOT-UNBOUND"
+kenzo_file = "src/simplicial-groups.lisp"
+kenzo_line = 105
+source = "src/Simplicial/KPiN.jl"
+teocalli = "group_algebra"
+cited = true
+cited_as = "slot-unbound"
+
+[[entry]]
+kenzo = "SMGR-APRD"
+kenzo_file = "src/simplicial-groups.lisp"
+kenzo_line = 187
+source = "src/Simplicial/KPiN.jl"
+teocalli = "group_algebra"
+cited = true
+cited_as = "smgr-aprd"
+
+[[entry]]
+kenzo = "SMMR"
+kenzo_file = "src/simplicial-mrphs.lisp"
+kenzo_line = 41
+source = "src/Simplicial/KPiN.jl"
+teocalli = "bar_data"
+cited = false
+cited_as = "smmr"
+
+[[entry]]
+kenzo = "SMST-KAN"
+kenzo_file = "src/kan.lisp"
+kenzo_line = 28
+source = "src/Simplicial/Kan.jl"
+teocalli = ""
+cited = true
+cited_as = "smst-kan"
+
+[[entry]]
+kenzo = "CHECK-HAT"
+kenzo_file = "src/kan.lisp"
+kenzo_line = 40
+source = "src/Simplicial/Kan.jl"
+teocalli = ""
+cited = true
+cited_as = "check-hat"
+
+[[entry]]
+kenzo = "CHECK-KAN"
+kenzo_file = "src/kan.lisp"
+kenzo_line = 71
+source = "src/Simplicial/Kan.jl"
+teocalli = ""
+cited = true
+cited_as = "check-kan"
+
+[[entry]]
+kenzo = "*KAN-LIST*"
+kenzo_file = "src/kenzo.lisp"
+kenzo_line = 161
+source = "src/Simplicial/Kan.jl"
+teocalli = ""
+cited = true
+cited_as = "*kan-list*"
+
+[[entry]]
+kenzo = "KFLL"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 843
+source = "src/Simplicial/Kan.jl"
+teocalli = ""
+cited = true
+cited_as = "kfll"
+
+[[entry]]
+kenzo = "SMGR-KFLL-INTR"
+kenzo_file = "src/simplicial-groups.lisp"
+kenzo_line = 114
+source = "src/Simplicial/Kan.jl"
+teocalli = ""
+cited = true
+cited_as = "smgr-kfll-intr"
+
+[[entry]]
+kenzo = "LS-HAT-U-U"
+kenzo_file = "src/lp-space-efhm.lisp"
+kenzo_line = 11
+source = "src/Simplicial/LoopSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "ls-hat-u-u"
+
+[[entry]]
+kenzo = "LS-HAT-LEFT-PERTURBATION"
+kenzo_file = "src/lp-space-efhm.lisp"
+kenzo_line = 62
+source = "src/Simplicial/LoopSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "ls-hat-left-perturbation"
+
+[[entry]]
+kenzo = "LS-HAT-T-U"
+kenzo_file = "src/lp-space-efhm.lisp"
+kenzo_line = 74
+source = "src/Simplicial/LoopSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "ls-hat-t-u"
+
+[[entry]]
+kenzo = "LS-HAT-RIGHT-PERTURBATION"
+kenzo_file = "src/lp-space-efhm.lisp"
+kenzo_line = 91
+source = "src/Simplicial/LoopSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "ls-hat-right-perturbation"
+
+[[entry]]
+kenzo = "LS-HAT-U-T"
+kenzo_file = "src/lp-space-efhm.lisp"
+kenzo_line = 109
+source = "src/Simplicial/LoopSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "ls-hat-u-t"
+
+[[entry]]
+kenzo = "LS-LEFT-HMEQ-HAT"
+kenzo_file = "src/lp-space-efhm.lisp"
+kenzo_line = 123
+source = "src/Simplicial/LoopSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "ls-left-hmeq-hat"
+
+[[entry]]
+kenzo = "LS-PRE-LEFT-HMEQ-LEFT-REDUCTION-F"
+kenzo_file = "src/lp-space-efhm.lisp"
+kenzo_line = 157
+source = "src/Simplicial/LoopSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "ls-pre-left-hmeq-left-reduction-f"
+
+[[entry]]
+kenzo = "LS-LEFT-HMEQ-LEFT-REDUCTION-G"
+kenzo_file = "src/lp-space-efhm.lisp"
+kenzo_line = 195
+source = "src/Simplicial/LoopSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "ls-left-hmeq-left-reduction-g"
+
+[[entry]]
+kenzo = "LS-PRE-LEFT-HMEQ-LEFT-REDUCTION-H"
+kenzo_file = "src/lp-space-efhm.lisp"
+kenzo_line = 256
+source = "src/Simplicial/LoopSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "ls-pre-left-hmeq-left-reduction-h"
+
+[[entry]]
+kenzo = "LS-PRE-LEFT-HMEQ-LEFT-REDUCTION"
+kenzo_file = "src/lp-space-efhm.lisp"
+kenzo_line = 271
+source = "src/Simplicial/LoopSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "ls-pre-left-hmeq-left-reduction"
+
+[[entry]]
+kenzo = "LS-LEFT-HMEQ-LEFT-REDUCTION"
+kenzo_file = "src/lp-space-efhm.lisp"
+kenzo_line = 281
+source = "src/Simplicial/LoopSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "ls-left-hmeq-left-reduction"
+
+[[entry]]
+kenzo = "LS-PRE-LEFT-HMEQ-RIGHT-REDUCTION-F"
+kenzo_file = "src/lp-space-efhm.lisp"
+kenzo_line = 343
+source = "src/Simplicial/LoopSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "ls-pre-left-hmeq-right-reduction-f"
+
+[[entry]]
+kenzo = "LS-PRE-LEFT-HMEQ-RIGHT-REDUCTION"
+kenzo_file = "src/lp-space-efhm.lisp"
+kenzo_line = 405
+source = "src/Simplicial/LoopSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "ls-pre-left-hmeq-right-reduction"
+
+[[entry]]
+kenzo = "LS-LEFT-HMEQ-RIGHT-REDUCTION"
+kenzo_file = "src/lp-space-efhm.lisp"
+kenzo_line = 415
+source = "src/Simplicial/LoopSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "ls-left-hmeq-right-reduction"
+
+[[entry]]
+kenzo = "LS-LEFT-HMEQ"
+kenzo_file = "src/lp-space-efhm.lisp"
+kenzo_line = 432
+source = "src/Simplicial/LoopSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "ls-left-hmeq"
+
+[[entry]]
+kenzo = "SZCZARBA"
+kenzo_file = "src/ls-twisted-products.lisp"
+kenzo_line = 198
+source = "src/Simplicial/LoopSpaceEfhm.jl"
+teocalli = ""
+cited = true
+cited_as = "szczarba"
+
+[[entry]]
+kenzo = "SMST"
+kenzo_file = "src/simplicial-sets.lisp"
+kenzo_line = 78
+source = "src/Simplicial/LoopSpaceEfhm.jl"
+teocalli = "loop_space_effective_homology"
+cited = true
+cited_as = "smst"
+
+[[entry]]
+kenzo = "NORMALIZE-LOOP"
+kenzo_file = "src/loop-spaces.lisp"
+kenzo_line = 16
+source = "src/Simplicial/LoopSpaces.jl"
+teocalli = ""
+cited = true
+cited_as = "normalize-loop"
+
+[[entry]]
+kenzo = "UNNORMALIZE-LOOP"
+kenzo_file = "src/loop-spaces.lisp"
+kenzo_line = 36
+source = "src/Simplicial/LoopSpaces.jl"
+teocalli = ""
+cited = true
+cited_as = "unnormalize-loop"
+
+[[entry]]
+kenzo = "APOWR-NILOOP"
+kenzo_file = "src/loop-spaces.lisp"
+kenzo_line = 88
+source = "src/Simplicial/LoopSpaces.jl"
+teocalli = ""
+cited = true
+cited_as = "apowr-niloop"
+
+[[entry]]
+kenzo = "LOOP-SPACE-CMPR"
+kenzo_file = "src/loop-spaces.lisp"
+kenzo_line = 112
+source = "src/Simplicial/LoopSpaces.jl"
+teocalli = ""
+cited = true
+cited_as = "loop-space-cmpr"
+
+[[entry]]
+kenzo = "APOWR-FACE4"
+kenzo_file = "src/loop-spaces.lisp"
+kenzo_line = 126
+source = "src/Simplicial/LoopSpaces.jl"
+teocalli = ""
+cited = true
+cited_as = "apowr-face4"
+
+[[entry]]
+kenzo = "APOWR-LASTFACE4"
+kenzo_file = "src/loop-spaces.lisp"
+kenzo_line = 140
+source = "src/Simplicial/LoopSpaces.jl"
+teocalli = ""
+cited = true
+cited_as = "apowr-lastface4"
+
+[[entry]]
+kenzo = "LOOP-SPACE-FACE"
+kenzo_file = "src/loop-spaces.lisp"
+kenzo_line = 199
+source = "src/Simplicial/LoopSpaces.jl"
+teocalli = ""
+cited = true
+cited_as = "loop-space-face"
+
+[[entry]]
+kenzo = "LOOP-SPACE-FACE*"
+kenzo_file = "src/loop-spaces.lisp"
+kenzo_line = 228
+source = "src/Simplicial/LoopSpaces.jl"
+teocalli = ""
+cited = true
+cited_as = "loop-space-face"
+
+[[entry]]
+kenzo = "LOOP-SPACE-GRIN-SINTR"
+kenzo_file = "src/loop-spaces.lisp"
+kenzo_line = 259
+source = "src/Simplicial/LoopSpaces.jl"
+teocalli = ""
+cited = true
+cited_as = "loop-space-grin-sintr"
+
+[[entry]]
+kenzo = "LOOP-SPACE-GRML-SINTR"
+kenzo_file = "src/loop-spaces.lisp"
+kenzo_line = 272
+source = "src/Simplicial/LoopSpaces.jl"
+teocalli = ""
+cited = true
+cited_as = "loop-space-grml-sintr"
+
+[[entry]]
+kenzo = "GDELTAB"
+kenzo_file = "src/loop-spaces.lisp"
+kenzo_line = 336
+source = "src/Simplicial/LoopSpaces.jl"
+teocalli = ""
+cited = true
+cited_as = "gdeltab"
+
+[[entry]]
+kenzo = "BSPN"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 697
+source = "src/Simplicial/LoopSpaces.jl"
+teocalli = "loop_space"
+cited = true
+cited_as = "bspn"
+
+[[entry]]
+kenzo = "EXPN"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 883
+source = "src/Simplicial/LoopSpaces.jl"
+teocalli = ""
+cited = true
+cited_as = "expn"
+
+[[entry]]
+kenzo = "APOWR"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 906
+source = "src/Simplicial/LoopSpaces.jl"
+teocalli = ""
+cited = true
+cited_as = "apowr"
+
+[[entry]]
+kenzo = "ABSM-LOOPABSM"
+kenzo_file = "src/ls-twisted-products.lisp"
+kenzo_line = 16
+source = "src/Simplicial/LoopTwistedProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "absm-loopabsm"
+
+[[entry]]
+kenzo = "TWISTED-CRTS-PRDC-FACE"
+kenzo_file = "src/ls-twisted-products.lisp"
+kenzo_line = 76
+source = "src/Simplicial/LoopTwistedProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "twisted-crts-prdc-face"
+
+[[entry]]
+kenzo = "DTAU-D-INTR"
+kenzo_file = "src/ls-twisted-products.lisp"
+kenzo_line = 129
+source = "src/Simplicial/LoopTwistedProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "dtau-d-intr"
+
+[[entry]]
+kenzo = "DTAU-D"
+kenzo_file = "src/ls-twisted-products.lisp"
+kenzo_line = 178
+source = "src/Simplicial/LoopTwistedProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "dtau-d"
+
+[[entry]]
+kenzo = "TWISTED-TNSR-PRDC"
+kenzo_file = "src/ls-twisted-products.lisp"
+kenzo_line = 219
+source = "src/Simplicial/LoopTwistedProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "twisted-tnsr-prdc"
+
+[[entry]]
+kenzo = "POP-FIRST-ABSM"
+kenzo_file = "src/ls-twisted-products.lisp"
+kenzo_line = 231
+source = "src/Simplicial/LoopTwistedProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "pop-first-absm"
+
+[[entry]]
+kenzo = "CRTS-CONTRACTION-INTR"
+kenzo_file = "src/ls-twisted-products.lisp"
+kenzo_line = 265
+source = "src/Simplicial/LoopTwistedProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "crts-contraction-intr"
+
+[[entry]]
+kenzo = "TNPR-CONTRACTION"
+kenzo_file = "src/ls-twisted-products.lisp"
+kenzo_line = 373
+source = "src/Simplicial/LoopTwistedProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "tnpr-contraction"
+
+[[entry]]
+kenzo = "I-CMPS"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 248
+source = "src/Simplicial/LoopTwistedProducts.jl"
+teocalli = "tensor_product_contraction"
+cited = true
+cited_as = "i-cmps"
+
+[[entry]]
+kenzo = "BROWN-REDUCTION"
+kenzo_file = "src/serre.lisp"
+kenzo_line = 99
+source = "src/Simplicial/LoopTwistedProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "brown-reduction"
+
+[[entry]]
+kenzo = "pushout-gsm"
+kenzo_file = "src/pushout/Pushout.lisp"
+kenzo_line = 38
+source = "src/Simplicial/Pushouts.jl"
+teocalli = ""
+cited = true
+cited_as = "pushout-gsm"
+
+[[entry]]
+kenzo = "pushout-cmpr"
+kenzo_file = "src/pushout/Pushout.lisp"
+kenzo_line = 75
+source = "src/Simplicial/Pushouts.jl"
+teocalli = ""
+cited = true
+cited_as = "pushout-cmpr"
+
+[[entry]]
+kenzo = "pushout-basis"
+kenzo_file = "src/pushout/Pushout.lisp"
+kenzo_line = 105
+source = "src/Simplicial/Pushouts.jl"
+teocalli = ""
+cited = true
+cited_as = "pushout-basis"
+
+[[entry]]
+kenzo = "pushout-face"
+kenzo_file = "src/pushout/Pushout.lisp"
+kenzo_line = 132
+source = "src/Simplicial/Pushouts.jl"
+teocalli = ""
+cited = true
+cited_as = "pushout-face"
+
+[[entry]]
+kenzo = "join"
+kenzo_file = "src/pushout/Pushout.lisp"
+kenzo_line = 359
+source = "src/Simplicial/Pushouts.jl"
+teocalli = ""
+cited = true
+cited_as = "join"
+
+[[entry]]
+kenzo = "smash-product"
+kenzo_file = "src/pushout/Pushout.lisp"
+kenzo_line = 378
+source = "src/Simplicial/Pushouts.jl"
+teocalli = ""
+cited = true
+cited_as = "smash-product"
+
+[[entry]]
+kenzo = "remove-covers-basis"
+kenzo_file = "src/pushout/remove-covers.lisp"
+kenzo_line = 20
+source = "src/Simplicial/RemoveCovers.jl"
+teocalli = ""
+cited = true
+cited_as = "remove-covers-basis"
+
+[[entry]]
+kenzo = "remove-covers-dffr"
+kenzo_file = "src/pushout/remove-covers.lisp"
+kenzo_line = 33
+source = "src/Simplicial/RemoveCovers.jl"
+teocalli = ""
+cited = true
+cited_as = "remove-covers-dffr"
+
+[[entry]]
+kenzo = "remove-covers"
+kenzo_file = "src/pushout/remove-covers.lisp"
+kenzo_line = 49
+source = "src/Simplicial/RemoveCovers.jl"
+teocalli = ""
+cited = true
+cited_as = "remove-covers"
+
+[[entry]]
+kenzo = "remove-covers-efhm"
+kenzo_file = "src/pushout/remove-covers.lisp"
+kenzo_line = 66
+source = "src/Simplicial/RemoveCovers.jl"
+teocalli = ""
+cited = true
+cited_as = "remove-covers-efhm"
+
+[[entry]]
+kenzo = "CYLINDER-CMPR"
+kenzo_file = "src/anromero/cylinders.lisp"
+kenzo_line = 171
+source = "src/Simplicial/Resolutions.jl"
+teocalli = "cylinder"
+cited = true
+cited_as = "cylinder-cmpr"
+
+[[entry]]
+kenzo = "CYLINDER-BASIS"
+kenzo_file = "src/anromero/cylinders.lisp"
+kenzo_line = 185
+source = "src/Simplicial/Resolutions.jl"
+teocalli = "cylinder"
+cited = true
+cited_as = "cylinder-basis"
+
+[[entry]]
+kenzo = "CYLINDER-INTR-DFFR"
+kenzo_file = "src/anromero/cylinders.lisp"
+kenzo_line = 210
+source = "src/Simplicial/Resolutions.jl"
+teocalli = "cylinder"
+cited = true
+cited_as = "cylinder-intr-dffr"
+
+[[entry]]
+kenzo = "CYLINDER-RRDCT"
+kenzo_file = "src/anromero/cylinders.lisp"
+kenzo_line = 251
+source = "src/Simplicial/Resolutions.jl"
+teocalli = ""
+cited = true
+cited_as = "cylinder-rrdct"
+
+[[entry]]
+kenzo = "CYLINDER-LRDCT"
+kenzo_file = "src/anromero/cylinders.lisp"
+kenzo_line = 291
+source = "src/Simplicial/Resolutions.jl"
+teocalli = ""
+cited = true
+cited_as = "cylinder-lrdct"
+
+[[entry]]
+kenzo = "ZG-CHAIN-COMPLEX"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 169
+source = "src/Simplicial/Resolutions.jl"
+teocalli = "ZGEl"
+cited = true
+cited_as = "zg-chain-complex"
+
+[[entry]]
+kenzo = "*ZGCC-LIST*"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 178
+source = "src/Simplicial/Resolutions.jl"
+teocalli = "ZGEl"
+cited = true
+cited_as = "*zgcc-list*"
+
+[[entry]]
+kenzo = "ZGCMBN-TWI"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 655
+source = "src/Simplicial/Resolutions.jl"
+teocalli = "zg_twisted_morphism"
+cited = true
+cited_as = "zgcmbn-twi"
+
+[[entry]]
+kenzo = "ZGMRPH-TWI"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 682
+source = "src/Simplicial/Resolutions.jl"
+teocalli = ""
+cited = true
+cited_as = "zgmrph-twi"
+
+[[entry]]
+kenzo = "CHCM-TWI"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 690
+source = "src/Simplicial/Resolutions.jl"
+teocalli = ""
+cited = true
+cited_as = "chcm-twi"
+
+[[entry]]
+kenzo = "CYCLICGROUP-ZGCHCM"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 732
+source = "src/Simplicial/Resolutions.jl"
+teocalli = ""
+cited = true
+cited_as = "cyclicgroup-zgchcm"
+
+[[entry]]
+kenzo = "CYCLICGROUP-RSLTN"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 753
+source = "src/Simplicial/Resolutions.jl"
+teocalli = ""
+cited = true
+cited_as = "cyclicgroup-rsltn"
+
+[[entry]]
+kenzo = "BAR-ZGBASIS"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 815
+source = "src/Simplicial/Resolutions.jl"
+teocalli = ""
+cited = true
+cited_as = "bar-zgbasis"
+
+[[entry]]
+kenzo = "BAR-BNDR-I"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 839
+source = "src/Simplicial/Resolutions.jl"
+teocalli = ""
+cited = true
+cited_as = "bar-bndr-i"
+
+[[entry]]
+kenzo = "BAR-BNDR-INTR"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 860
+source = "src/Simplicial/Resolutions.jl"
+teocalli = ""
+cited = true
+cited_as = "bar-bndr-intr"
+
+[[entry]]
+kenzo = "BAR-ZGCHCM"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 874
+source = "src/Simplicial/Resolutions.jl"
+teocalli = "ZGEl"
+cited = true
+cited_as = "bar-zgchcm"
+
+[[entry]]
+kenzo = "BAR-CNTRHMTP-INTR"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 888
+source = "src/Simplicial/Resolutions.jl"
+teocalli = ""
+cited = true
+cited_as = "bar-cntrhmtp-intr"
+
+[[entry]]
+kenzo = "BAR-F-INTR"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 899
+source = "src/Simplicial/Resolutions.jl"
+teocalli = ""
+cited = true
+cited_as = "bar-f-intr"
+
+[[entry]]
+kenzo = "BAR-G-INTR"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 905
+source = "src/Simplicial/Resolutions.jl"
+teocalli = ""
+cited = true
+cited_as = "bar-g-intr"
+
+[[entry]]
+kenzo = "BAR-RSLTN"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 910
+source = "src/Simplicial/Resolutions.jl"
+teocalli = ""
+cited = true
+cited_as = "bar-rsltn"
+
+[[entry]]
+kenzo = "2RSLTN-ZGMRPH-INTR"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 1234
+source = "src/Simplicial/Resolutions.jl"
+teocalli = ""
+cited = true
+cited_as = "2rsltn-zgmrph-intr"
+
+[[entry]]
+kenzo = "2RSLTN-ZGMRPH"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 1284
+source = "src/Simplicial/Resolutions.jl"
+teocalli = ""
+cited = true
+cited_as = "2rsltn-zgmrph-intr"
+
+[[entry]]
+kenzo = "2RSLTN-HMTPOP-INTR"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 1291
+source = "src/Simplicial/Resolutions.jl"
+teocalli = ""
+cited = true
+cited_as = "2rsltn-hmtpop-intr"
+
+[[entry]]
+kenzo = "2RSLTN-HMTPOP"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 1344
+source = "src/Simplicial/Resolutions.jl"
+teocalli = ""
+cited = true
+cited_as = "2rsltn-hmtpop-intr"
+
+[[entry]]
+kenzo = "HOPF-ALGEBRA"
+kenzo_file = "src/classes.lisp"
+kenzo_line = 514
+source = "src/Simplicial/SimplicialGroups.jl"
+teocalli = ""
+cited = true
+cited_as = "hopf-algebra"
+
+[[entry]]
+kenzo = "BUILD-SMGR"
+kenzo_file = "src/simplicial-groups.lisp"
+kenzo_line = 39
+source = "src/Simplicial/SimplicialGroups.jl"
+teocalli = ""
+cited = true
+cited_as = "build-smgr"
+
+[[entry]]
+kenzo = "A-GRML4"
+kenzo_file = "src/simplicial-groups.lisp"
+kenzo_line = 78
+source = "src/Simplicial/SimplicialGroups.jl"
+teocalli = ""
+cited = true
+cited_as = "a-grml4"
+
+[[entry]]
+kenzo = "A-GRIN4"
+kenzo_file = "src/simplicial-groups.lisp"
+kenzo_line = 92
+source = "src/Simplicial/SimplicialGroups.jl"
+teocalli = ""
+cited = true
+cited_as = "a-grin4"
+
+[[entry]]
+kenzo = "?3"
+kenzo_file = "src/anromero/resolutions.lisp"
+kenzo_line = 334
+source = "src/Simplicial/SimplicialSets.jl"
+teocalli = ""
+cited = true
+cited_as = "?3"
+
+[[entry]]
+kenzo = "?3"
+kenzo_file = "src/chain-complexes.lisp"
+kenzo_line = 175
+source = "src/Simplicial/SimplicialSets.jl"
+teocalli = ""
+cited = true
+cited_as = "?3"
+
+[[entry]]
+kenzo = "SIMPLICIAL-SET"
+kenzo_file = "src/classes.lisp"
+kenzo_line = 606
+source = "src/Simplicial/SimplicialSets.jl"
+teocalli = ""
+cited = true
+cited_as = "simplicial-set"
+
+[[entry]]
+kenzo = "SIMPLICIAL-MRPH"
+kenzo_file = "src/classes.lisp"
+kenzo_line = 616
+source = "src/Simplicial/SimplicialSets.jl"
+teocalli = ""
+cited = true
+cited_as = "simplicial-mrph"
+
+[[entry]]
+kenzo = "*SMST-LIST*"
+kenzo_file = "src/kenzo.lisp"
+kenzo_line = 149
+source = "src/Simplicial/SimplicialSets.jl"
+teocalli = "SimplicialSet"
+cited = true
+cited_as = "*smst-list*"
+
+[[entry]]
+kenzo = "*SMMR-LIST*"
+kenzo_file = "src/kenzo.lisp"
+kenzo_line = 155
+source = "src/Simplicial/SimplicialSets.jl"
+teocalli = "SimplicialSet"
+cited = true
+cited_as = "*smmr-list*"
+
+[[entry]]
+kenzo = "?3"
+kenzo_file = "src/simplicial-mrphs.lisp"
+kenzo_line = 11
+source = "src/Simplicial/SimplicialSets.jl"
+teocalli = ""
+cited = true
+cited_as = "?3"
+
+[[entry]]
+kenzo = "SINTR-INTR"
+kenzo_file = "src/simplicial-mrphs.lisp"
+kenzo_line = 47
+source = "src/Simplicial/SimplicialSets.jl"
+teocalli = ""
+cited = true
+cited_as = "sintr-intr"
+
+[[entry]]
+kenzo = "BUILD-SMMR"
+kenzo_file = "src/simplicial-mrphs.lisp"
+kenzo_line = 63
+source = "src/Simplicial/SimplicialSets.jl"
+teocalli = ""
+cited = true
+cited_as = "build-smmr"
+
+[[entry]]
+kenzo = "FACE4"
+kenzo_file = "src/simplicial-sets.lisp"
+kenzo_line = 61
+source = "src/Simplicial/SimplicialSets.jl"
+teocalli = "face"
+cited = true
+cited_as = "face4"
+
+[[entry]]
+kenzo = "BUILD-SMST"
+kenzo_file = "src/simplicial-sets.lisp"
+kenzo_line = 84
+source = "src/Simplicial/SimplicialSets.jl"
+teocalli = ""
+cited = true
+cited_as = "build-smst"
+
+[[entry]]
+kenzo = "FACE-BNDR"
+kenzo_file = "src/simplicial-sets.lisp"
+kenzo_line = 184
+source = "src/Simplicial/SimplicialSets.jl"
+teocalli = ""
+cited = true
+cited_as = "face-bndr"
+
+[[entry]]
+kenzo = "FACE*-BNDR"
+kenzo_file = "src/simplicial-sets.lisp"
+kenzo_line = 210
+source = "src/Simplicial/SimplicialSets.jl"
+teocalli = ""
+cited = true
+cited_as = "face*-bndr"
+
+[[entry]]
+kenzo = "CHECK-SMST"
+kenzo_file = "src/simplicial-sets.lisp"
+kenzo_line = 473
+source = "src/Simplicial/SimplicialSets.jl"
+teocalli = ""
+cited = true
+cited_as = "check-smst"
+
+[[entry]]
+kenzo = "FINITE-SS-FINISH-ENTRY"
+kenzo_file = "src/special-smsts.lisp"
+kenzo_line = 104
+source = "src/Simplicial/SimplicialSets.jl"
+teocalli = ""
+cited = true
+cited_as = "finite-ss-finish-entry"
+
+[[entry]]
+kenzo = "FINITE-SS-TABLE"
+kenzo_file = "src/special-smsts.lisp"
+kenzo_line = 163
+source = "src/Simplicial/SimplicialSets.jl"
+teocalli = "finite_simplicial_set"
+cited = true
+cited_as = "finite-ss-table"
+
+[[entry]]
+kenzo = "ZERO-INTR-DFFR"
+kenzo_file = "src/combinations.lisp"
+kenzo_line = 205
+source = "src/Simplicial/SpecialSets.jl"
+teocalli = "sphere_wedge"
+cited = true
+cited_as = "zero-intr-dffr"
+
+[[entry]]
+kenzo = "DELTA-FACE"
+kenzo_file = "src/delta.lisp"
+kenzo_line = 24
+source = "src/Simplicial/SpecialSets.jl"
+teocalli = ""
+cited = true
+cited_as = "delta-face"
+
+[[entry]]
+kenzo = "DELTA-BNDR"
+kenzo_file = "src/delta.lisp"
+kenzo_line = 46
+source = "src/Simplicial/SpecialSets.jl"
+teocalli = ""
+cited = true
+cited_as = "delta-bndr"
+
+[[entry]]
+kenzo = "DELTA-INFINITY"
+kenzo_file = "src/delta.lisp"
+kenzo_line = 114
+source = "src/Simplicial/SpecialSets.jl"
+teocalli = ""
+cited = true
+cited_as = "delta-infinity"
+
+[[entry]]
+kenzo = "DELTA-N-BASIS"
+kenzo_file = "src/delta.lisp"
+kenzo_line = 140
+source = "src/Simplicial/SpecialSets.jl"
+teocalli = ""
+cited = true
+cited_as = "delta-n-basis"
+
+[[entry]]
+kenzo = "SPHERE-BASIS"
+kenzo_file = "src/special-smsts.lisp"
+kenzo_line = 253
+source = "src/Simplicial/SpecialSets.jl"
+teocalli = ""
+cited = true
+cited_as = "sphere-basis"
+
+[[entry]]
+kenzo = "SPHERE-FACE"
+kenzo_file = "src/special-smsts.lisp"
+kenzo_line = 268
+source = "src/Simplicial/SpecialSets.jl"
+teocalli = ""
+cited = true
+cited_as = "sphere-face"
+
+[[entry]]
+kenzo = "SPHERE"
+kenzo_file = "src/special-smsts.lisp"
+kenzo_line = 278
+source = "src/Simplicial/SpecialSets.jl"
+teocalli = ""
+cited = true
+cited_as = "sphere"
+
+[[entry]]
+kenzo = "SPHERE-WEDGE-BASIS"
+kenzo_file = "src/special-smsts.lisp"
+kenzo_line = 300
+source = "src/Simplicial/SpecialSets.jl"
+teocalli = "sphere_wedge"
+cited = true
+cited_as = "sphere-wedge-basis"
+
+[[entry]]
+kenzo = "SPHERE-WEDGE-FACE"
+kenzo_file = "src/special-smsts.lisp"
+kenzo_line = 317
+source = "src/Simplicial/SpecialSets.jl"
+teocalli = "sphere_wedge"
+cited = true
+cited_as = "sphere-wedge-face"
+
+[[entry]]
+kenzo = "SPHERE-WEDGE"
+kenzo_file = "src/special-smsts.lisp"
+kenzo_line = 324
+source = "src/Simplicial/SpecialSets.jl"
+teocalli = "sphere_wedge"
+cited = true
+cited_as = "sphere-wedge"
+
+[[entry]]
+kenzo = "MOORE-BASIS"
+kenzo_file = "src/special-smsts.lisp"
+kenzo_line = 345
+source = "src/Simplicial/SpecialSets.jl"
+teocalli = ""
+cited = true
+cited_as = "moore-basis"
+
+[[entry]]
+kenzo = "MOORE-FACE"
+kenzo_file = "src/special-smsts.lisp"
+kenzo_line = 359
+source = "src/Simplicial/SpecialSets.jl"
+teocalli = ""
+cited = true
+cited_as = "moore-face"
+
+[[entry]]
+kenzo = "MOORE-INTR-BNDR"
+kenzo_file = "src/special-smsts.lisp"
+kenzo_line = 384
+source = "src/Simplicial/SpecialSets.jl"
+teocalli = ""
+cited = true
+cited_as = "moore-intr-bndr"
+
+[[entry]]
+kenzo = "R-PROJ-SPACE-BASIS"
+kenzo_file = "src/special-smsts.lisp"
+kenzo_line = 420
+source = "src/Simplicial/SpecialSets.jl"
+teocalli = "r_proj_space"
+cited = true
+cited_as = "r-proj-space-basis"
+
+[[entry]]
+kenzo = "R-PROJ-SPACE-INTR-BNDR"
+kenzo_file = "src/special-smsts.lisp"
+kenzo_line = 455
+source = "src/Simplicial/SpecialSets.jl"
+teocalli = "r_proj_space"
+cited = false
+cited_as = "r-proj-space-intr-bndr"
+
+[[entry]]
+kenzo = "CMBN-GMSMS"
+kenzo_file = "src/special-smsts.lisp"
+kenzo_line = 522
+source = "src/Simplicial/SpecialSets.jl"
+teocalli = "geometric_simplices_simplicial_subset"
+cited = true
+cited_as = "cmbn-gmsms"
+
+[[entry]]
+kenzo = "GMSMS-SUBSMST"
+kenzo_file = "src/special-smsts.lisp"
+kenzo_line = 531
+source = "src/Simplicial/SpecialSets.jl"
+teocalli = "geometric_simplices_simplicial_subset"
+cited = true
+cited_as = "gmsms-subsmst"
+
+[[entry]]
+kenzo = "abar-bidegree"
+kenzo_file = "src/anromero/filtered-complexes.lisp"
+kenzo_line = 731
+source = "src/Simplicial/SpectralSequenceConstructors.jl"
+teocalli = "abar_bidegree"
+cited = true
+cited_as = "abar-bidegree"
+
+[[entry]]
+kenzo = "abar-flin"
+kenzo_file = "src/anromero/filtered-complexes.lisp"
+kenzo_line = 741
+source = "src/Simplicial/SpectralSequenceConstructors.jl"
+teocalli = "abar_flin"
+cited = true
+cited_as = "abar-flin"
+
+[[entry]]
+kenzo = "cobar-flin"
+kenzo_file = "src/anromero/filtered-complexes.lisp"
+kenzo_line = 789
+source = "src/Simplicial/SpectralSequenceConstructors.jl"
+teocalli = ""
+cited = true
+cited_as = "cobar-flin"
+
+[[entry]]
+kenzo = "crpr-flin"
+kenzo_file = "src/anromero/filtered-complexes.lisp"
+kenzo_line = 813
+source = "src/Simplicial/SpectralSequenceConstructors.jl"
+teocalli = ""
+cited = true
+cited_as = "crpr-flin"
+
+[[entry]]
+kenzo = "FIRST-NON-NULL-HOMOLOGY-GROUP"
+kenzo_file = "src/anromero/homotopy.lisp"
+kenzo_line = 207
+source = "src/Simplicial/SpectralSequenceConstructors.jl"
+teocalli = "serre_whitehead_fibration"
+cited = true
+cited_as = "first-non-null-homology-group"
+
+[[entry]]
+kenzo = "SPSQ-BASIS-DVS"
+kenzo_file = "src/anromero/spectral-sequences.lisp"
+kenzo_line = 1178
+source = "src/Simplicial/SpectralSequenceConstructors.jl"
+teocalli = ""
+cited = true
+cited_as = "spsq-basis-dvs"
+
+[[entry]]
+kenzo = "SERRE-SPECTRAL-SEQUENCE-PRODUCT"
+kenzo_file = "src/anromero/spectral-sequences.lisp"
+kenzo_line = 1635
+source = "src/Simplicial/SpectralSequenceConstructors.jl"
+teocalli = ""
+cited = true
+cited_as = "serre-spectral-sequence-product"
+
+[[entry]]
+kenzo = "SERRE-WHITEHEAD-SPECTRAL-SEQUENCE"
+kenzo_file = "src/anromero/spectral-sequences.lisp"
+kenzo_line = 1671
+source = "src/Simplicial/SpectralSequenceConstructors.jl"
+teocalli = ""
+cited = true
+cited_as = "serre-whitehead-spectral-sequence"
+
+[[entry]]
+kenzo = "DGNL"
+kenzo_file = "src/macros.lisp"
+kenzo_line = 705
+source = "src/Simplicial/Suspensions.jl"
+teocalli = "simplicial_set_coalgebra"
+cited = true
+cited_as = "dgnl"
+
+[[entry]]
+kenzo = "INTR-DIAGONAL"
+kenzo_file = "src/simplicial-sets.lisp"
+kenzo_line = 149
+source = "src/Simplicial/Suspensions.jl"
+teocalli = ""
+cited = true
+cited_as = "intr-diagonal"
+
+[[entry]]
+kenzo = "SUSPENSION-FACE"
+kenzo_file = "src/suspensions.lisp"
+kenzo_line = 122
+source = "src/Simplicial/Suspensions.jl"
+teocalli = ""
+cited = true
+cited_as = "suspension-face"
+
+[[entry]]
+kenzo = "FIBRATION-TOTAL-FACE"
+kenzo_file = "src/fibrations.lisp"
+kenzo_line = 11
+source = "src/Simplicial/TwistedProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "fibration-total-face"
+
+[[entry]]
+kenzo = "FIBRATION-DTAU-D-INTR"
+kenzo_file = "src/serre.lisp"
+kenzo_line = 11
+source = "src/Simplicial/TwistedProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "fibration-dtau-d-intr"
+
+[[entry]]
+kenzo = "FIBRATION-DTAU-D"
+kenzo_file = "src/serre.lisp"
+kenzo_line = 84
+source = "src/Simplicial/TwistedProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "fibration-dtau-d"
+
+[[entry]]
+kenzo = "LEFT-SERRE-EFHM"
+kenzo_file = "src/serre.lisp"
+kenzo_line = 123
+source = "src/Simplicial/TwistedProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "left-serre-efhm"
+
+[[entry]]
+kenzo = "RIGHT-SERRE-EFHM"
+kenzo_file = "src/serre.lisp"
+kenzo_line = 131
+source = "src/Simplicial/TwistedProducts.jl"
+teocalli = ""
+cited = true
+cited_as = "right-serre-efhm"
+
+[[entry]]
+kenzo = "ZP-WHITEHEAD"
+kenzo_file = "src/anromero/fundamental-classes.lisp"
+kenzo_line = 157
+source = "src/Simplicial/Whitehead.jl"
+teocalli = ""
+cited = true
+cited_as = "zp-whitehead"
+
+[[entry]]
+kenzo = "CHML-CLSS-NOT-1REDUCED"
+kenzo_file = "src/anromero/homotopy.lisp"
+kenzo_line = 115
+source = "src/Simplicial/Whitehead.jl"
+teocalli = "WhiteheadStage"
+cited = true
+cited_as = "chml-clss-not-1reduced"
+
+[[entry]]
+kenzo = "HOMOLOGY-FORMAT"
+kenzo_file = "src/anromero/homotopy.lisp"
+kenzo_line = 182
+source = "src/Simplicial/Whitehead.jl"
+teocalli = ""
+cited = true
+cited_as = "homology-format"
+
+[[entry]]
+kenzo = "KERNEL"
+kenzo_file = "src/anromero/spectral-sequences.lisp"
+kenzo_line = 116
+source = "src/Simplicial/Whitehead.jl"
+teocalli = "whitehead_base"
+cited = true
+cited_as = "kernel"
+
+[[entry]]
+kenzo = "Z2-WHITEHEAD"
+kenzo_file = "src/whitehead.lisp"
+kenzo_line = 135
+source = "src/Simplicial/Whitehead.jl"
+teocalli = ""
+cited = true
+cited_as = "z2-whitehead"
+
+[[entry]]
+kenzo = "2-SKELETON"
+kenzo_file = "src/finite-topological-spaces/finite-spaces-hregularization.lisp"
+kenzo_line = 396
+source = "src/Spaces.jl"
+teocalli = "Lazy"
+cited = true
+cited_as = "2-skeleton"
+
+# Differences from Kenzo: behaviour that is not a literal port (moved here from the source comments).
+
+[[difference]]
+source = "src/Algebra/Bar.jl"
+kenzo = "BAR-INTR-VRTC-DFFR"
+
+[[difference]]
+source = "src/Algebra/Bicones.jl"
+kenzo = "BICONE"
+
+[[difference]]
+source = "src/Algebra/ChainComplexes.jl"
+kenzo = "BUILD-CHCM"
+
+[[difference]]
+source = "src/Algebra/Cobar.jl"
+kenzo = "COBAR-INTR-HRZN-DFFR"
+
+[[difference]]
+source = "src/Algebra/Combinations.jl"
+kenzo = "CMBN"
+
+[[difference]]
+source = "src/Algebra/Elimination.jl"
+kenzo = "HOMOLOGIE"
+
+[[difference]]
+source = "src/Algebra/Homology.jl"
+kenzo = "CHCM-HOMOLOGY"
+
+[[difference]]
+source = "src/Algebra/FilteredComplexes.jl"
+kenzo = "EFF-SPSQ-CNVG"
+
+[[difference]]
+source = "src/Algebra/Interning.jl"
+kenzo = "MRPH-GNRT"
+
+[[difference]]
+source = "src/Algebra/KillEpi.jl"
+kenzo = "KILL-EPI"
+
+[[difference]]
+source = "src/Algebra/Coefficients.jl"
+kenzo = "-"
+
+[[difference]]
+source = "src/Algebra/Perturbation.jl"
+kenzo = "BASIC-PERTURBATION-LEMMA"
+
+[[difference]]
+source = "src/Algebra/Reductions.jl"
+kenzo = "CMPS"
+
+[[difference]]
+source = "src/Algebra/Suspensions.jl"
+kenzo = "SUSPENSION-INTR-DFFR"
+
+[[difference]]
+source = "src/Algebra/TensorProducts.jl"
+kenzo = "TNSR-PRDC-BASIS"
+
+[[difference]]
+source = "src/Algebra/UnreducedSuspensions.jl"
+kenzo = "SUSPENSION2"
+
+[[difference]]
+source = "src/Algebra/VectorFields.jl"
+kenzo = "M-VF"
+
+[[difference]]
+source = "src/Simplicial/CartesianProducts.jl"
+kenzo = "CRTS-PRDC"
+
+[[difference]]
+source = "src/Simplicial/ClassifyingSpaceEffectiveHomology.jl"
+kenzo = "K-Z"
+
+[[difference]]
+source = "src/Simplicial/ClassifyingSpaces.jl"
+kenzo = "CLASSIFYING-SPACE-GRIN-SINTR"
+
+[[difference]]
+source = "src/Simplicial/ClassifyingSpaces.jl"
+kenzo = "CLASSIFYING-SPACE-BASIS"
+
+[[difference]]
+source = "src/Simplicial/CocycleTwisting.jl"
+kenzo = "ZP-COCYCLE-GBAR"
+
+[[difference]]
+source = "src/Simplicial/DiskPasting.jl"
+kenzo = "HMEQ-DISK-PASTING"
+
+[[difference]]
+source = "src/Simplicial/EilenbergMacLaneSpaces.jl"
+kenzo = "K-Z2-1"
+
+[[difference]]
+source = "src/Simplicial/EilenbergZilber.jl"
+kenzo = "INTR-EML"
+
+[[difference]]
+source = "src/Simplicial/Kan.jl"
+kenzo = "KAN"
+
+[[difference]]
+source = "src/Simplicial/LoopSpaceEffectiveHomology.jl"
+kenzo = "SZCZARBA"
+
+[[difference]]
+source = "src/Simplicial/LoopSpaces.jl"
+kenzo = "LOOP-SPACE"
+
+[[difference]]
+source = "src/Simplicial/MooreSpaces.jl, src/Simplicial/SpecialSets.jl"
+kenzo = "MOORE"
+
+[[difference]]
+source = "src/Simplicial/ProductGroups.jl"
+kenzo = "CONSTRUCT-SPACE-ITERATIVE"
+
+[[difference]]
+source = "src/Simplicial/Pushouts.jl"
+kenzo = "PUSHOUT-EFHM"
+
+[[difference]]
+source = "src/Simplicial/Pushouts.jl"
+kenzo = "PUSHOUT"
+
+[[difference]]
+source = "src/Simplicial/Pushouts.jl"
+kenzo = "JOIN"
+
+[[difference]]
+source = "src/Simplicial/RemoveCovers.jl"
+kenzo = "REMOVE-COVERS-EFHM"
+
+[[difference]]
+source = "src/Simplicial/Resolutions.jl"
+kenzo = "ZGBASIS"
+
+[[difference]]
+source = "src/Simplicial/Resolutions.jl"
+kenzo = "K-G-1"
+
+[[difference]]
+source = "src/Simplicial/SimplicialGroups.jl"
+kenzo = "SIMPLICIAL-GROUP"
+
+[[difference]]
+source = "src/Simplicial/SimplicialSets.jl"
+kenzo = "BUILD-FINITE-SS"
+
+[[difference]]
+source = "src/Simplicial/SpecialSets.jl"
+kenzo = "R-PROJ-SPACE"
+
+[[difference]]
+source = "src/Simplicial/SpectralSequenceConstructors.jl"
+kenzo = "CRPR-FLIN"
+
+[[difference]]
+source = "src/Simplicial/Suspensions.jl"
+kenzo = "SUSPENSION-1"
+
+[[difference]]
+source = "src/Simplicial/TwistedProducts.jl"
+kenzo = "KAN"
+
+[[difference]]
+source = "src/Simplicial/Whitehead.jl"
+kenzo = "CONSTRUCT-SPACE-ITERATIVE"
+
+[[difference]]
+source = "src/Constructions.jl"
+kenzo = "WEDGE"
+
+[[difference]]
+source = "src/Constructions.jl"
+kenzo = "SUSPENSION-BASIS"
+
+[[difference]]
+source = "src/EMHomology.jl"
+kenzo = "K-Z"
+
+[[difference]]
+source = "src/EilenbergMoorePages.jl"
+kenzo = "EILENBERG-MOORE-SPECTRAL-SEQUENCE"
+
+[[difference]]
+source = "src/HomologyDegrees.jl"
+kenzo = "HOMOLOGY"
+
+[[difference]]
+source = "src/Homotopy.jl"
+kenzo = "HOMOTOPY-LIST"
+
+[[difference]]
+source = "src/LoopHomology.jl"
+kenzo = "LOOP-SPACE-EFHM"
+
+[[difference]]
+source = "src/SerrePages.jl"
+kenzo = "TWISTED-CRTS-PRDC"
+
+[[difference]]
+source = "src/Spaces.jl"
+kenzo = "SEARCH-EFHM"
+
+[[difference]]
+source = "src/SpectralPages.jl"
+kenzo = "SPSQ-GROUP"
+
+[[difference]]
+source = "src/Budget.jl"
+kenzo = "-"
+
+[[difference]]
+source = "test/algebra/complexes.jl"
+kenzo = "chain-complexes.lisp:437"
+
+[[difference]]
+source = "test/algebra/bar.jl"
+kenzo = "BAR-INTR-VRTC-DFFR"

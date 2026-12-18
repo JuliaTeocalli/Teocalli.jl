@@ -1,0 +1,42 @@
+Teocalli.jl
+Copyright (c) 2026 Gabriel Ong
+Licensed under the GNU General Public License, version 3 or (at your option) any later version
+(SPDX-License-Identifier: GPL-3.0-or-later). The full text is in the file LICENSE.
+
+Teocalli.jl is a translation into Julia of parts of Kenzo, a program for effective algebraic
+topology, and carries Kenzo's licence. The Kenzo copyright notice, copied from kenzo/COPYING,
+follows.
+
+----------------------------------------------------------------------------------------------
+Copyright Notice and License Terms for 
+Kenzo Software
+-----------------------------------------------------------------------------
+
+Kenzo Software
+Copyright 2008 Francis Sergeraert.
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <http://www.gnu.org/licenses/>.
+----------------------------------------------------------------------------------------------
+
+Provenance of the translated code
+
+* Kenzo, (c) 2008 Francis Sergeraert, GPL-3.0-or-later, including the modules written by Jonathan
+  Heras and Ana Romero (the directories anromero/ and pushout/ of the Kenzo sources). Teocalli.jl
+  translates from the fork https://github.com/miguelmarco/kenzo at commit
+  7fc399c5198d5f38d0d351c1562476fa8754ba69 (7fc399c). Every ported function says in its docstring
+  which Kenzo function and file:line it follows.
+* The contractible-subcomplex model of the input models (src/Simplicial/InputModels.jl) ports
+  SageMath's _contractible_subcomplex, (c) the SageMath developers, GPL-2.0-or-later.
+
+The results of Teocalli.jl were cross-checked against Kenzo (commit 7fc399c) and SageMath 10.3; that reference data is not part of this repository.

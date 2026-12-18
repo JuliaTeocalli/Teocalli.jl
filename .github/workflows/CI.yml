@@ -1,0 +1,98 @@
+# Fast suite (test/runtests.jl, every group one after the other in one job, so Julia is installed and the
+# package image built once), coverage, and the documentation. Public repository: standard runners are free,
+# so the full matrix runs on every push and pull request.
+# Tests compile at -O0 and load the default (-O2) package image (--compiled-modules=existing): Julia 1.12.7
+# built -O0 package images whose try/catch corrupts the exception stack (see the README, Tests).
+name: CI
+on:
+  push:
+    branches: [main]
+    tags: ['*']
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  # Cancel intermediate builds only for pull requests.
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ startsWith(github.ref, 'refs/pull/') }}
+env:
+  NGROUPS: 25          # keep equal to the number of groups in test/runtests.jl
+jobs:
+  test:
+    name: Julia ${{ matrix.version }} - ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    continue-on-error: ${{ matrix.version == 'pre' }}
+    permissions:
+      actions: write   # julia-actions/cache deletes its old caches
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['1.12', '1', 'pre']   # 1.12: the compat floor; '1': the current release; 'pre' may fail
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: ${{ matrix.version }}
+      - uses: julia-actions/cache@v3
+      - name: Instantiate the test environment
+        shell: bash
+        run: julia --project=test --heap-size-hint=4G -e 'using Pkg; Pkg.instantiate()'
+      - name: Fast tests, every group
+        shell: bash
+        run: |
+          fail=0
+          for g in $(seq 1 $NGROUPS); do
+            t0=$(date +%s)
+            lim=""; command -v timeout >/dev/null && lim="timeout 1200"
+            TEOCALLI_TEST_GROUP=$g $lim julia --project=test -t 2 -O0 --compiled-modules=existing --heap-size-hint=4G test/runtests.jl || { echo "::error::group $g failed"; fail=1; }
+            t=$(( $(date +%s) - t0 ))
+            echo "group $g: $t s" | tee -a "$GITHUB_STEP_SUMMARY"
+            [ "$t" -gt 60 ] && echo "::warning::group $g took $t s (the limit is 60 s)"
+          done
+          exit $fail
+  coverage:
+    # One leg, through Pkg.test, so coverage is collected the standard way. Check on the first run that its
+    # time and the groups' results match the fast suite; drop it if Pkg.test's -O level brings back the
+    # -O0 image fault.
+    name: Coverage (Julia 1.12, ubuntu)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: '1.12'
+      - uses: julia-actions/cache@v3
+      - uses: julia-actions/julia-buildpkg@v1
+      - uses: julia-actions/julia-runtest@v1
+        env:
+          JULIA_NUM_THREADS: 2   # as the fast suite's -t 2; Pkg.test passes the parent's thread count on
+      - uses: julia-actions/julia-processcoverage@v1
+      - uses: codecov/codecov-action@v7
+        with:
+          files: lcov.info
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
+  docs:
+    name: Documentation
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: write  # deploydocs pushes gh-pages
+      statuses: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: '1.12'
+      - uses: julia-actions/cache@v3
+      - uses: julia-actions/julia-buildpkg@v1
+      - uses: julia-actions/julia-docdeploy@v1   # runs docs/make.jl; makedocs runs the doctests
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DOCUMENTER_KEY: ${{ secrets.DOCUMENTER_KEY }}
