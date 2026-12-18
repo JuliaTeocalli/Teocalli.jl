@@ -23,7 +23,7 @@ jobs:
       - uses: julia-actions/setup-julia@v2
         with:
           version: '1.12'
-      - uses: julia-actions/cache@v2
+      - uses: julia-actions/cache@v3
       - name: Instantiate the test environment
         run: julia --project=test --heap-size-hint=4G -e 'using Pkg; Pkg.instantiate()'
       - name: 'Property tests with generated examples (Supposition.jl; algebra, spaces, tower at a tenth of the examples, batch draws without shrinking)'
