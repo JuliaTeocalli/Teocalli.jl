@@ -32,7 +32,7 @@ jobs:
         run: julia --project=test -t 2 --heap-size-hint=4G test/run_properties.jl
       - name: Keep the recorded counterexamples (commit them to test/SuppositionDB/ so that the fast suite replays them)
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: supposition-counterexamples
           path: test/SuppositionDB/
