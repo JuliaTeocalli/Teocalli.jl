@@ -1,0 +1,48 @@
+/* Teocalli.jl manual: the brand palette on Documenter's themes.  No web fonts and no external requests. */
+:root {
+  --teo-ink: #1C1F2E;      /* obsidian */
+  --teo-red: #CB3C33;      /* Julia red */
+  --teo-green: #389826;    /* Julia green */
+  --teo-purple: #9558B2;   /* Julia purple */
+}
+html.theme--documenter-dark {
+  --teo-ink: #EFE9DC;      /* limestone */
+  --teo-red: #D5635C;
+  --teo-green: #60AD51;
+  --teo-purple: #AA79C1;
+}
+
+/* the logo */
+#documenter .docs-logo img { max-height: 3.5rem; }
+.content table td, .content table th { vertical-align: top; }
+
+/* links: purple; the link hover: red */
+html .content a, html .content a:visited, html #documenter .docs-main header.docs-navbar a.docs-navbar-link { color: var(--teo-purple); }
+html .content a:hover, html #documenter .docs-main header.docs-navbar a.docs-navbar-link:hover { color: var(--teo-red); }
+
+/* headings: obsidian (limestone in the dark theme), the rule under the page title in red */
+html .content h1, html .content h2, html .content h3, html .content h4, html .content h5, html .content h6,
+html .content a.docs-heading-anchor, html .content a.docs-heading-anchor:visited, html .content a.docs-heading-anchor:hover { color: var(--teo-ink); }
+html .content h1 { border-bottom: 2px solid var(--teo-red); padding-bottom: 0.25em; }
+.content a.docs-heading-anchor:hover { text-decoration-color: var(--teo-red); }
+
+/* the sidebar: the active item in red with a green rule; the site name in the ink colour */
+#documenter .docs-sidebar .docs-package-name a, #documenter .docs-sidebar .docs-package-name a:hover { color: var(--teo-ink); }
+#documenter .docs-sidebar ul.docs-menu a.tocitem:hover { color: var(--teo-purple); }
+#documenter .docs-sidebar ul.docs-menu li.is-active > a.tocitem,
+#documenter .docs-sidebar ul.docs-menu li.is-active > .tocitem {
+  color: var(--teo-red);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--teo-green);
+}
+/* the dark theme paints the sidebar itself: keep its own background and only set the accent */
+html.theme--documenter-dark #documenter .docs-sidebar ul.docs-menu li.is-active > a.tocitem { color: var(--teo-red); }
+
+/* admonition and docstring headers keep Documenter's colours; the docstring binding names get the accent */
+.docstring > header .docstring-binding { color: var(--teo-green); }
+
+/* the two figures of the name page switch with the theme */
+.teo-figure img { display: block; max-width: 100%; height: auto; margin: 1rem auto; }
+.teo-figure img.display-dark-only { display: none; }
+html.theme--documenter-dark .teo-figure img.display-light-only { display: none; }
+html.theme--documenter-dark .teo-figure img.display-dark-only { display: block; }
