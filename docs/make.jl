@@ -186,7 +186,7 @@ makedocs(;
     format = Documenter.HTML(;
         prettyurls = get(ENV, "CI", "false") == "true",
         canonical = nothing,
-        edit_link = "main",
+        edit_link = "dev",
         assets = ["assets/favicon.ico", "assets/teocalli.css"],
         size_threshold = 1_000_000,
         size_threshold_warn = 400_000,
@@ -209,5 +209,13 @@ makedocs(;
     linkcheck = false,
 )
 
-# Versions: /stable from version tags and /dev from main (Documenter's defaults), with the version selector.  Outside CI this does nothing.
-deploydocs(; repo = "github.com/JuliaTeocalli/Teocalli.jl", devbranch = "main", push_preview = false)
+# Each branch's documentation is built from that branch's code: `main`, which holds the released code,
+# is published at /stable, and `dev`, the development branch, at /dev.  Other builds (pull requests,
+# tags, local builds) are not deployed.
+const DOCS_FOLDERS = Dict("main" => "stable", "dev" => "dev")
+const BUILD_BRANCH = replace(get(ENV, "GITHUB_REF", ""), r"^refs/heads/" => "")
+if haskey(DOCS_FOLDERS, BUILD_BRANCH)
+    deploydocs(; repo = "github.com/JuliaTeocalli/Teocalli.jl", devbranch = BUILD_BRANCH,
+               devurl = DOCS_FOLDERS[BUILD_BRANCH], versions = ["stable" => "stable", "dev" => "dev"],
+               push_preview = false)
+end

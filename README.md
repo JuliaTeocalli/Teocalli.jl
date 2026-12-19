@@ -5,6 +5,7 @@
   </picture>
 </p>
 
+[![Stable docs](https://img.shields.io/badge/docs-stable-blue.svg)](https://juliateocalli.github.io/Teocalli.jl/stable/)
 [![Dev docs](https://img.shields.io/badge/docs-dev-blue.svg)](https://juliateocalli.github.io/Teocalli.jl/dev/)
 [![CI](https://github.com/JuliaTeocalli/Teocalli.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/JuliaTeocalli/Teocalli.jl/actions/workflows/CI.yml?query=branch%3Amain)
 [![Coverage](https://codecov.io/gh/JuliaTeocalli/Teocalli.jl/branch/main/graph/badge.svg)](https://app.codecov.io/gh/JuliaTeocalli/Teocalli.jl)
@@ -62,11 +63,11 @@ runs the fast suite: unit tests, which check single functions on small inputs, a
 
 CI runs the suite on Linux, macOS and Windows with Julia 1.12, the current release and the next pre-release. Two files are skipped on Windows: `batch/slurm.jl`, because the Slurm backend is POSIX only, and `batch/resume_controller.jl`, because of an open issue with pipes. CI compiles the tests at `-O0` but loads the package image built at the default `-O2` (`--compiled-modules=existing`): Julia 1.12.7 builds `-O0` package images in which `try`/`catch` corrupts the exception stack. Run locally at the default level.
 
-How the results were validated against Kenzo and SageMath is described in the manual, under [Validation](https://juliateocalli.github.io/Teocalli.jl/dev/guide/validation/).
+How the results were validated against Kenzo and SageMath is described in the manual, under [Validation](https://juliateocalli.github.io/Teocalli.jl/stable/guide/validation/).
 
 ## Documentation
 
-The manual for `main` is at **[juliateocalli.github.io/Teocalli.jl/dev](https://juliateocalli.github.io/Teocalli.jl/dev/)**. A manual for each tagged release will be published under `/stable` from the first release on.
+The manual for the released version, built from `main`, is at **[juliateocalli.github.io/Teocalli.jl/stable](https://juliateocalli.github.io/Teocalli.jl/stable/)**; the manual for `dev`, the development branch, is at **[juliateocalli.github.io/Teocalli.jl/dev](https://juliateocalli.github.io/Teocalli.jl/dev/)**.
 
 The manual has a guide for each task, a reference of every public name, and the internals. [CONTRIBUTING.md](CONTRIBUTING.md) says how to add to it.
 

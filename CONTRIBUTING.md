@@ -4,10 +4,12 @@ Thank you for helping. This page says how the repository and the manual are orga
 
 ## Branches and documentation
 
-There is one branch, `main`. Changes come as pull requests against it.
+There are two branches. `dev` is the development branch: changes, Dependabot's included, come as pull requests against `dev`. `main` holds the released code and is the default branch.
 
-- **dev docs** are built from `main` and published at <https://juliateocalli.github.io/Teocalli.jl/dev/>.
-- **stable docs** are built from the latest version tag (`v0.1.0`, …) and published at <https://juliateocalli.github.io/Teocalli.jl/stable/>. A release is a tag on `main`.
+- **dev docs** are built from `dev` and published at <https://juliateocalli.github.io/Teocalli.jl/dev/>.
+- **stable docs** are built from `main` and published at <https://juliateocalli.github.io/Teocalli.jl/stable/>.
+
+A release is a pull request from `dev` to `main`, followed by a registration from `main` (`@JuliaRegistrator register`). Pull-request and tag builds are not deployed.
 
 ## Running the tests
 
