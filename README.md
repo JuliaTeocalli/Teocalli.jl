@@ -7,6 +7,7 @@
 
 [![Stable docs](https://img.shields.io/badge/docs-stable-blue.svg)](https://juliateocalli.github.io/Teocalli.jl/stable/)
 [![Dev docs](https://img.shields.io/badge/docs-dev-blue.svg)](https://juliateocalli.github.io/Teocalli.jl/dev/)
+[![Coverage](https://codecov.io/gh/JuliaTeocalli/Teocalli.jl/branch/main/graph/badge.svg)](https://app.codecov.io/gh/JuliaTeocalli/Teocalli.jl)
 
 Teocalli is a Julia port of [Kenzo](https://github.com/miguelmarco/kenzo), and its results agree with Kenzo's wherever both run.
 
