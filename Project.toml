@@ -1,6 +1,6 @@
 name = "Teocalli"
 uuid = "01cf8c0f-fe7a-47f1-9dc7-7ade75160c62"
-version = "0.1.0"
+version = "0.1.1"
 authors = ["Gabriel Ong"]
 
 [deps]

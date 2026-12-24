@@ -77,7 +77,7 @@ A test is a small program that runs part of Teocalli on an input whose answer is
 
 **Cluster behaviour in simulation.** The parts that run batch jobs on a cluster are tested against a real scheduler (Slurm) running in a container, with memory limits and interruptions. What this cannot test is listed in [Many jobs and clusters](@ref guide-clusters).
 
-At 0.1.0, the invariance and run-independence checks used reduced inputs (90 runs, 0 mismatches). The full runs and a new mutation measurement are planned for 0.1.1.
+At 0.1.0, the invariance and run-independence checks used reduced inputs (90 runs, 0 mismatches). The full runs and a new mutation measurement are planned for a later release.
 
 ## Single-route values
 
