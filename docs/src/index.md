@@ -38,12 +38,6 @@ using Pkg
 Pkg.add("Teocalli")
 ```
 
-Until Teocalli is in the General registry, install it from its repository, <https://github.com/JuliaTeocalli/Teocalli.jl>:
-
-```julia
-Pkg.add(url = "https://github.com/JuliaTeocalli/Teocalli.jl")
-```
-
 The first `using Teocalli` precompiles the package, which takes a minute or two. The first computation in a session also compiles, so the first result of a session is slower than the next ones; the [Limits](@ref guide-limits) page says what to expect.
 
 ## Quick start
