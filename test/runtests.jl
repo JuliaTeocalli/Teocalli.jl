@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 using Test
-using JSON3
+using JSON
 using Teocalli
 
 # Fast suite. The files are split into GROUPS that can run as parallel processes (TEOCALLI_TEST_GROUP=<k>); without the variable (Pkg.test), every group runs in order, each in

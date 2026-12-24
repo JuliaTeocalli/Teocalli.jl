@@ -5,7 +5,7 @@ using Teocalli
 using Teocalli: Batch, canonical_json, to_dict, homotopy_groups, sphere
 using Teocalli.Batch: Job, ConstructorInput, FacetInput, job_id, job_dict, job_from_dict, constructor_job, facet_job, environment_identity, read_record, write_atomic, PartWriter, write_part!,
     finish_attempt!, absorb_orphan!, record_path, partial_path, next_attempt, execute_job!
-import JSON3
+import JSON
 
 @testset "batch jobs and results" begin
     mktempdir() do root
@@ -21,7 +21,7 @@ import JSON3
         @test job_id(j1; environment = merge(env, Dict("julia" => "0.0.0"))) != job_id(j1) && job_id(j1; environment = merge(env, Dict("teocalli" => "9.9.9"))) != job_id(j1)
         # job_dict round trip (through JSON, as a worker receives it)
         for j in (j1, constructor_job(:moore_space, 5, 2; n = 4, identities = :sampled), constructor_job(:sphere_wedge, 2, 3, 3; n = 3))
-            d = JSON3.read(canonical_json(job_dict(j)))
+            d = JSON.parse(canonical_json(job_dict(j)))
             @test job_id(job_from_dict(Batch.plain(d))) == job_id(j)
         end
         # facet files: the id follows the content and the stem, not the place

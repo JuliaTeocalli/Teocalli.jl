@@ -4,7 +4,7 @@ using Test
 using Teocalli
 using Teocalli: AbelianGroup, sphere, homotopy_groups, homotopy_group, homotopy_dict, to_dict, canonical_json, status_label, ExecutionConfig, ResourceBudget, request_cancel!,
     HomotopyDegree, homology, input_model, INJECT_OVERFLOW, not_reached, StageRecord, ModelInfo
-import JSON3
+import JSON
 
 @testset "canonical results" begin
     @testset "canonical_json" begin
@@ -13,7 +13,16 @@ import JSON3
         @test canonical_json(a) == canonical_json(b) == "{\"a\":[1,2,{\"y\":true,\"z\":null}],\"b\":1,\"c\":\"x\\\"y\"}"
         @test canonical_json(Dict(:q => :s, :p => 1.5)) == "{\"p\":1.5,\"q\":\"s\"}"
         @test canonical_json(Dict("x" => NaN)) == "{\"x\":null}" && canonical_json(Any[]) == "[]"
-        @test JSON3.read(canonical_json(a)) == JSON3.read(JSON3.write(a))
+        @test JSON.parse(canonical_json(a)) == JSON.parse(JSON.json(a))
+    end
+
+    @testset "canonical_json: the escapes of strings are fixed bytes (they enter the hashes)" begin
+        # These bytes equal what the previous serializer (JSON3.jl) wrote, which was checked on every Unicode scalar value; they are pinned so that a
+        # change of the JSON library cannot change a canonical byte, and with it a hash, unnoticed.
+        @test canonical_json("a\"b\\c/d") == "\"a\\\"b\\\\c/d\""
+        @test canonical_json("tab\there\nnl\rcr\bbs\fff") == "\"tab\\there\\nnl\\rcr\\bbs\\fff\""
+        @test canonical_json("\x01\x1f") == "\"\\u0001\\u001f\"" && canonical_json("\x7f") == "\"\\u007f\""
+        @test canonical_json("é日本語😀\u2028") == "\"é日本語😀\u2028\""
     end
 
     @testset "a result: the same bytes with 1 and 4 workers and across runs" begin

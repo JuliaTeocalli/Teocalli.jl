@@ -3,7 +3,7 @@
 using Test
 using Teocalli
 using Teocalli: homotopy_groups, homotopy_group, homotopy_dict, sphere, StageRecord, cocycle_hash, moduli_group, AbelianGroup, ExecutionConfig, with_fields, iszero_group, ResourceBudget
-import JSON3
+import JSON
 
 @testset "stage records" begin
     r = homotopy_groups(sphere(3), 6; verbose = false)
@@ -48,7 +48,7 @@ import JSON3
     # the canonical dictionary carries the record, and the same input gives the same bytes
     dd = homotopy_dict(r)["degrees"]
     @test dd["4"]["stage_record"]["killed"][1]["moduli"] == [0] && dd["4"]["stage_record"]["cocycle_hash"] == recs[4].cocycle_hash && length(dd["4"]["stage_record"]["homology"]) == 4
-    js(x) = JSON3.write(Dict(k => v["stage_record"] for (k, v) in x))
+    js(x) = JSON.json(Dict(k => v["stage_record"] for (k, v) in x))
     @test js(homotopy_dict(r2)["degrees"]) == js(dd)
 
     # a degree that was not computed has no record

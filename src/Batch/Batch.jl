@@ -8,7 +8,7 @@ module Batch
 
 import ..Teocalli
 import ..Teocalli: ExecutionConfig, to_dict, canonical_json, with_fields, GiB, MiB
-import JSON3
+import JSON
 import SHA
 import Dates
 

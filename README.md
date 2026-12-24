@@ -30,12 +30,6 @@ using Pkg
 Pkg.add("Teocalli")
 ```
 
-Until Teocalli is in the General registry, install it from its repository:
-
-```julia
-Pkg.add(url = "https://github.com/JuliaTeocalli/Teocalli.jl")
-```
-
 ## Example
 
 ```julia
