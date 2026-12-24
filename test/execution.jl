@@ -4,7 +4,7 @@ using Test
 using Teocalli
 using Teocalli: ExecutionConfig, GiB, MiB, to_dict, set_default_execution!, reset_default_execution!, default_execution, with_execution, resource_budget, scheduler_hint,
     homotopy_groups, homotopy_group, sphere, ResourceBudget, parallel_workers, with_fields, slurm_allocation
-import Dates, JSON3
+import Dates, JSON
 
 @testset "execution config" begin
     # the default: a conservative share of the physical memory, no time limit, the threads of the session
@@ -53,9 +53,9 @@ import Dates, JSON3
     @test_throws ArgumentError ExecutionConfig(; memory_fraction = 1.5)
 
     # the canonical dictionary: plain values, the same bytes for the same configuration, JSON-able, no infinity
-    @test JSON3.write(to_dict(k)) == JSON3.write(to_dict(ExecutionConfig(:cluster; env, cgroup = nothing)))
+    @test JSON.json(to_dict(k)) == JSON.json(to_dict(ExecutionConfig(:cluster; env, cgroup = nothing)))
     @test to_dict(c)["seconds"] === nothing && to_dict(k)["deadline"] == string(k.deadline, "Z") && to_dict(k)["memory_bytes"] == k.memory
-    @test JSON3.read(JSON3.write(to_dict(o)))["memory_bytes"] == 200GiB
+    @test JSON.parse(JSON.json(to_dict(o)))["memory_bytes"] == 200GiB
     @test occursin("ExecutionConfig(:default", sprint(show, c)) && occursin("GiB", sprint(show, MIME"text/plain"(), k)) && occursin("note", sprint(show, MIME"text/plain"(), k3))
 
     # the budget of a config
@@ -122,7 +122,7 @@ end
               ExecutionConfig(; memory = 3GiB, seconds = 120.0, store_mode = :readonly, store = "/tmp/x"), ExecutionConfig(; deadline = 1.8e9))
         d = to_dict(c)
         @test ExecutionConfig(d) == c                                                                       # through plain values
-        @test ExecutionConfig(JSON3.read(JSON3.write(d))) == c                                              # through JSON
+        @test ExecutionConfig(JSON.parse(JSON.json(d))) == c                                              # through JSON
         @test ExecutionConfig(Dict(Symbol(k) => v for (k, v) in d)) == c
     end
     @test_throws ArgumentError ExecutionConfig(merge(to_dict(ExecutionConfig()), Dict("bogus" => 1)))

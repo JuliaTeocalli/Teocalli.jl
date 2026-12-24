@@ -4,13 +4,11 @@
 # Method: write to a temporary file, fsync, rename (atomic on POSIX file systems); append-only JSON lines for the stream; ref: rename(2), fsync(2).
 
 "The JSON value as plain Julia values (`Dict{String,Any}`, `Vector{Any}`, numbers, strings, `nothing`)."
-plain(x::JSON3.Object) = Dict{String,Any}(String(k) => plain(v) for (k, v) in pairs(x))
-plain(x::JSON3.Array) = Any[plain(v) for v in x]
 plain(x::AbstractDict) = Dict{String,Any}(String(k) => plain(v) for (k, v) in x)
 plain(x::AbstractVector) = Any[plain(v) for v in x]
 plain(x) = x
 
-parse_json(text::AbstractString) = plain(JSON3.read(text))
+parse_json(text::AbstractString) = plain(JSON.parse(text))
 
 fsync_io(io::IOStream) = (flush(io); Sys.iswindows() ? ccall(:_commit, Cint, (Cint,), Base.fd(io)) : ccall(:fsync, Cint, (Cint,), Base.fd(io)); nothing)
 

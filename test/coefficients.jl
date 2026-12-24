@@ -6,7 +6,7 @@ using Teocalli: AbelianGroup, complex_from_matrices, homology, homology_group, d
     widen_retry, generator_count, terms, COEFFS, INJECT_OVERFLOW, ACTIVE_WIDTH, COEFF_TYPES, NarrowOverflow, narrow_int, SparseMatrix, eliminate!, EliminationStep, add_combinations, term_combination
 using Random: Xoshiro
 using SparseArrays
-import JSON3
+import JSON
 
 # a random integer matrix whose entries are +-1 or large: unit pivots exist and the fill-in overflows Int
 function big_matrix(rng, m, n; hi = 2^30, density = 0.5)
@@ -122,8 +122,8 @@ end
         @test all(d -> d.status === :computed && d.coefficients === :Int128, r.degrees)
         @test [d.record.cocycle_hash for d in r.degrees] == [d.record.cocycle_hash for d in plain.degrees]
         @test [d.homology.cycles for d in r.degrees] == [d.homology.cycles for d in plain.degrees]
-        j = JSON3.read(JSON3.write(homotopy_dict(r)))
-        @test j[:degrees][Symbol("3")][:coefficients] == "Int128" && JSON3.read(JSON3.write(homotopy_dict(plain)))[:degrees][Symbol("3")][:coefficients] == "Int"
+        j = JSON.parse(JSON.json(homotopy_dict(r)))
+        @test j["degrees"]["3"]["coefficients"] == "Int128" && JSON.parse(JSON.json(homotopy_dict(plain)))["degrees"]["3"]["coefficients"] == "Int"
         # BigInt too
         r3 = Base.ScopedValues.with(() -> homotopy_groups(sphere(3), 4; verbose = false), INJECT_OVERFLOW => (Int, Int128))
         @test [homotopy_group(r3, k) for k in 2:4] == [homotopy_group(plain, k) for k in 2:4] && all(d -> d.coefficients === :BigInt, r3.degrees)
@@ -131,7 +131,7 @@ end
         ro = Base.ScopedValues.with(() -> homotopy_groups(sphere(3), 4; verbose = false), INJECT_OVERFLOW => (Int, Int128, BigInt))
         @test ro.degrees[1].status === :overflow && occursin("overflow", ro.degrees[1].reason) && all(d -> d.status === :not_computed, ro.degrees[2:end])
         @test occursin("overflow", sprint(show, MIME"text/plain"(), ro))
-        @test JSON3.read(JSON3.write(homotopy_dict(ro)))[:degrees][Symbol("2")][:status] == "overflow"
+        @test JSON.parse(JSON.json(homotopy_dict(ro)))["degrees"]["2"]["status"] == "overflow"
     end
 
     @testset "E^r: the lattices widen too" begin

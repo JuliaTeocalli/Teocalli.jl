@@ -13,7 +13,7 @@
 # Method: a content-addressed blob store, keyed by (moduli, n, D, encoding version, Teocalli major.minor); loaded entries are checked on a sample (a recomputation with
 # the memo bypassed); a blob that fails is removed. ref: none (a cache); the maps are those of the Eilenberg-Zilber effective homology of the product of the factors K(Z, n) and K(Z/m, n).
 
-import JSON3
+import JSON
 
 const SAVED_ENCODING = 1
 const SAVED_FORMAT = "teocalli-saved-em-data"
@@ -223,19 +223,19 @@ The sections of a blob. Throws `SavedDataError` when the format, the encoding ve
 function decode_saved(data::AbstractVector{UInt8})
     nl = findfirst(==(UInt8('\n')), data)
     nl === nothing && throw(SavedDataError("no header line"))
-    hdr = try JSON3.read(String(data[1:nl - 1])) catch; throw(SavedDataError("the header is not JSON")) end
-    get(hdr, :format, nothing) == SAVED_FORMAT || throw(SavedDataError("not a saved K(pi, n) blob"))
-    get(hdr, :encoding, nothing) == SAVED_ENCODING || throw(SavedDataError("encoding version $(get(hdr, :encoding, nothing)), expected $SAVED_ENCODING"))
+    hdr = try JSON.parse(String(data[1:nl - 1])) catch; throw(SavedDataError("the header is not JSON")) end
+    get(hdr, "format", nothing) == SAVED_FORMAT || throw(SavedDataError("not a saved K(pi, n) blob"))
+    get(hdr, "encoding", nothing) == SAVED_ENCODING || throw(SavedDataError("encoding version $(get(hdr, "encoding", nothing)), expected $SAVED_ENCODING"))
     body = @view data[nl + 1:end]
-    (length(body) == 8 * Int(hdr[:body_words])) || throw(SavedDataError("the body has $(length(body)) bytes, the header says $(8 * Int(hdr[:body_words]))"))
-    bytes2hex(sha256(body)) == String(hdr[:body_sha256]) || throw(SavedDataError("the SHA-256 of the body does not match the header"))
+    (length(body) == 8 * Int(hdr["body_words"])) || throw(SavedDataError("the body has $(length(body)) bytes, the header says $(8 * Int(hdr["body_words"]))"))
+    bytes2hex(sha256(body)) == String(hdr["body_sha256"]) || throw(SavedDataError("the SHA-256 of the body does not match the header"))
     w = ltoh.(reinterpret(Int64, Vector{UInt8}(body)))
     secs = SavedSection[]
     p = 1
     try
-        for s in hdr[:sections]
-            sec = SavedSection(String(s[:name]), Int(s[:degree]), String(s[:src]), String(s[:tgt]))
-            stop = p + Int(s[:words]) - 1
+        for s in hdr["sections"]
+            sec = SavedSection(String(s["name"]), Int(s["degree"]), String(s["src"]), String(s["tgt"]))
+            stop = p + Int(s["words"]) - 1
             tabs = (Dict{Int,Vector{Vector{Int64}}}(), Dict{Int,Vector{Vector{Int64}}}())
             for side in 1:2
                 nt = Int(w[p]); p += 1
@@ -257,7 +257,7 @@ function decode_saved(data::AbstractVector{UInt8})
                 end
                 sec.entries[(n, tabs[1][n][si])] = ts
             end
-            p == stop + 1 || throw(SavedDataError("section $(sec.name) has $(p - 1 - (stop - Int(s[:words]))) words, the header says $(Int(s[:words]))"))
+            p == stop + 1 || throw(SavedDataError("section $(sec.name) has $(p - 1 - (stop - Int(s["words"]))) words, the header says $(Int(s["words"]))"))
             push!(secs, sec)
         end
     catch e
@@ -297,7 +297,7 @@ function saved_index(moduli, n; dir)
     b = store_get(saved_index_key(moduli, n); dir)
     b === nothing && return Int[]
     try
-        return sort!(Int[x for x in JSON3.read(String(b))[:D]])
+        return sort!(Int[x for x in JSON.parse(String(b))["D"]])
     catch
         return Int[]
     end
@@ -409,10 +409,10 @@ function load_em_data!(K, moduli::AbstractVector{<:Integer}, n::Integer, D::Inte
     info = saved_info(status = "loaded", key = key, requested_D = Int(D), saved_D = Dsaved, verify = String(exec.store_verify))
     try
         hdr, secs = decode_saved(data)
-        info["sha256"] = String(hdr[:body_sha256])
-        (Int(hdr[:n]) == n && Int[x for x in hdr[:moduli]] == Int.(moduli)) || throw(SavedDataError("the blob is for another (moduli, n)"))
+        info["sha256"] = String(hdr["body_sha256"])
+        (Int(hdr["n"]) == n && Int[x for x in hdr["moduli"]] == Int.(moduli)) || throw(SavedDataError("the blob is for another (moduli, n)"))
         staged = saved_stage(K, secs)
-        checked, bad = saved_verify(staged, exec.store_verify, parse(UInt64, String(hdr[:body_sha256])[1:15]; base = 16))
+        checked, bad = saved_verify(staged, exec.store_verify, parse(UInt64, String(hdr["body_sha256"])[1:15]; base = 16))
         bad === nothing || throw(SavedDataError("entry of $(bad.name), degree $(bad.degree), id $(bad.id) differs from a recomputation"))
         added = 0
         for (_, memo, _, nn, id, c) in staged

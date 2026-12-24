@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Fast tests: builtin spheres, Moore spaces, standard simplices.
 using Test
-using JSON3
+using JSON
 using Teocalli
 using Teocalli: AbelianGroup, AbstractSimplex, sphere, moore, delta, delta_infinity, simplicial_set_chain_complex, check_simplicial_set, homology_group, check_dd, generator_count,
     differential_of_generator, dmatrix, face, simplicial_set, interner, intern!, generator_terms, is_effective, mask, group_dict, euler_characteristic

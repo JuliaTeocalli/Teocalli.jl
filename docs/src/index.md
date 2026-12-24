@@ -31,7 +31,7 @@ Markdown.parse("This manual is for Teocalli version **$(pkgversion(Teocalli))**.
 
 ## Installation
 
-Teocalli needs Julia 1.12 or later. Its dependencies (Nemo, which brings FLINT, JSON3, Scratch and PrecompileTools) are installed with it.
+Teocalli needs Julia 1.12 or later. Its dependencies (Nemo, which brings FLINT, JSON, Scratch and PrecompileTools) are installed with it.
 
 ```julia
 using Pkg

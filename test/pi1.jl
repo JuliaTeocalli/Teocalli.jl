@@ -2,7 +2,7 @@
 # Fast tests for Teocalli.Pi1 and AbelianGroups. Small textbook complexes only; the canonical inputs are never read here
 # (a separate comparison against Sage does that).
 using Test
-using JSON3
+using JSON
 using Teocalli
 using Teocalli: AbelianGroup, abelian_group_from_relations
 const Pi1 = Teocalli.Pi1
@@ -181,13 +181,13 @@ triangle_group(p, q, r) = Pi1.Presentation(2, [repeat(Int32[1], p), repeat(Int32
         c = only(r.components)
         @test c.kind == "tietze" && c.simplified.gens == 0 && c.original.gens == 3 && !isempty(c.moves)
         cert = Pi1.certificate_dict(r; facets_sha256 = "0"^64)
-        text = JSON3.write(cert)
+        text = JSON.json(cert)
         @test Pi1.verify_certificate(S2, text) == :trivial
         @test Pi1.verify_certificate(S2, cert; smith = true) == :trivial
         @test cert["construction"] == Pi1.EDGEPATH_CONSTRUCTION && cert["schema"] == Pi1.CERT_SCHEMA
         @test !occursin("vertices\":[", text)                                   # no facet or vertex data in the certificate
         # replay: the hash must match, a changed move must fail, a truncated list must not reach the empty presentation
-        tamper(f) = (bad = JSON3.read(text, Dict{String,Any}); f(bad); bad)
+        tamper(f) = (bad = JSON.parse(text; dicttype = Dict{String,Any}); f(bad); bad)
         @test_throws ErrorException Pi1.verify_certificate(S2, tamper(b -> b["components"][1]["moves"] = b["components"][1]["moves"][1:end - 1]))
         @test_throws ErrorException Pi1.verify_certificate(S2, tamper(b -> b["components"][1]["moves_sha256"] = "0"^64))
         @test_throws Pi1.TietzeError Pi1.verify_certificate(S2, tamper(b -> b["components"][1]["moves"][1] = [99, 1]))
@@ -212,19 +212,19 @@ triangle_group(p, q, r) = Pi1.Presentation(2, [repeat(Int32[1], p), repeat(Int32
         c = only(r.components)
         @test c.kind == "perm" && c.method == "character Z/2" && c.abelianization == AbelianGroup(0, [2])
         @test length(c.images) == 10 && all(p -> p in ([1, 2], [2, 1]), c.images) && any(p -> p == [2, 1], c.images)
-        good = JSON3.write(Pi1.certificate_dict(r))
+        good = JSON.json(Pi1.certificate_dict(r))
         @test Pi1.verify_certificate(RP2, good) == :nontrivial
         @test Pi1.verify_certificate(RP2, good; smith = true) == :nontrivial
         # images are checked on the ORIGINAL relators: flipping any one breaks a triangle relator (each edge lies in two triangles
         # and appears there once, so its exponent sum is odd)
         for i in 1:10
-            bad = JSON3.read(good, Dict{String,Any})
+            bad = JSON.parse(good; dicttype = Dict{String,Any})
             im = bad["components"][1]["images"]; im[i] = im[i] == [1, 2] ? [2, 1] : [1, 2]
             @test_throws ErrorException Pi1.verify_certificate(RP2, bad)
         end
-        bad = JSON3.read(good, Dict{String,Any}); bad["components"][1]["images"] = [[1, 2] for _ in 1:10]
+        bad = JSON.parse(good; dicttype = Dict{String,Any}); bad["components"][1]["images"] = [[1, 2] for _ in 1:10]
         @test_throws ErrorException Pi1.verify_certificate(RP2, bad)                        # trivial homomorphism
-        bad = JSON3.read(good, Dict{String,Any}); bad["components"][1]["abelianization"] = Dict("free_rank" => 0, "torsion" => [3])
+        bad = JSON.parse(good; dicttype = Dict{String,Any}); bad["components"][1]["abelianization"] = Dict("free_rank" => 0, "torsion" => [3])
         @test_throws ErrorException Pi1.verify_certificate(RP2, bad; smith = true)
     end
 
@@ -233,7 +233,7 @@ triangle_group(p, q, r) = Pi1.Presentation(2, [repeat(Int32[1], p), repeat(Int32
         @test r.outcome == :nontrivial
         c = only(r.components)
         @test c.kind == "perm" && c.method == "character Z/2" && c.abelianization == AbelianGroup(2, Int[])
-        @test Pi1.verify_certificate(TORUS, JSON3.write(Pi1.certificate_dict(r)); smith = true) == :nontrivial
+        @test Pi1.verify_certificate(TORUS, JSON.json(Pi1.certificate_dict(r)); smith = true) == :nontrivial
         # the presentation before simplification already has the same abelianization
         @test Pi1.abelianization(only(Pi1.edge_path_presentations(TORUS)).presentation) == AbelianGroup(2, Int[])
     end
@@ -263,14 +263,14 @@ triangle_group(p, q, r) = Pi1.Presentation(2, [repeat(Int32[1], p), repeat(Int32
         @test pt.outcome == :trivial && only(pt.components).original.gens == 0
         two = Pi1.pi1_gate([[1], [2]])                                       # S^0: two components, each trivial
         @test two.outcome == :trivial && length(two.components) == 2
-        @test Pi1.verify_certificate([[1], [2]], JSON3.write(Pi1.certificate_dict(two))) == :trivial
+        @test Pi1.verify_certificate([[1], [2]], JSON.json(Pi1.certificate_dict(two))) == :trivial
         # a circle (triangle boundary) and a point: one component is nontrivial, so the entry is
         mixed = Pi1.pi1_gate([[1, 2], [2, 3], [1, 3], [7]])
         @test mixed.outcome == :nontrivial && length(mixed.components) == 2
         @test [c.outcome for c in mixed.components] == [:nontrivial, :trivial]
         @test mixed.components[1].abelianization == AbelianGroup(1, Int[])
         @test Pi1.entry_abelianization(mixed) == AbelianGroup(1, Int[])
-        @test Pi1.verify_certificate([[1, 2], [2, 3], [1, 3], [7]], JSON3.write(Pi1.certificate_dict(mixed))) == :nontrivial
+        @test Pi1.verify_certificate([[1, 2], [2, 3], [1, 3], [7]], JSON.json(Pi1.certificate_dict(mixed))) == :nontrivial
         # a solid triangle is contractible
         @test Pi1.pi1_gate([[1, 2, 3]]).outcome == :trivial
         @test Pi1.pi1_gate([[1, 2, 3, 4]]).outcome == :trivial
