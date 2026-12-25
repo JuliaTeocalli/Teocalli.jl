@@ -13,6 +13,7 @@ Teocalli = {path = ".."}
 
 [compat]
 Dates = "<0.0.1, 1"
+JSON = "1.14.0"
 LinearAlgebra = "<0.0.1, 1"
 SparseArrays = "<0.0.1, 1"
 Supposition = "0.3.5"
