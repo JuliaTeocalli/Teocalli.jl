@@ -31,17 +31,11 @@ Markdown.parse("This manual is for Teocalli version **$(pkgversion(Teocalli))**.
 
 ## Installation
 
-Teocalli needs Julia 1.12 or later. Its dependencies (Nemo, which brings FLINT, JSON3, Scratch and PrecompileTools) are installed with it.
+Teocalli needs Julia 1.12 or later. Its dependencies (Nemo, which brings FLINT, JSON, Scratch and PrecompileTools) are installed with it.
 
 ```julia
 using Pkg
 Pkg.add("Teocalli")
-```
-
-Until Teocalli is in the General registry, install it from its repository, <https://github.com/JuliaTeocalli/Teocalli.jl>:
-
-```julia
-Pkg.add(url = "https://github.com/JuliaTeocalli/Teocalli.jl")
 ```
 
 The first `using Teocalli` precompiles the package, which takes a minute or two. The first computation in a session also compiles, so the first result of a session is slower than the next ones; the [Limits](@ref guide-limits) page says what to expect.

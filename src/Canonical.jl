@@ -3,7 +3,7 @@
 # `show(io, MIME"text/plain", x)` of the groups, homology, degrees, stage records, gate results and model information.
 # Method: serialisation of typed values; ref: RFC 8259 (JSON); canonical form = object keys in sorted order, no insignificant whitespace.
 
-import JSON3
+import JSON
 
 """
     canonical_json(x) -> String
@@ -17,7 +17,7 @@ function write_canonical(io::IO, x::AbstractDict)
     print(io, '{')
     for (i, (k, v)) in enumerate(sort!(Pair{String,Any}[string(k) => v for (k, v) in x]; by = first))
         i > 1 && print(io, ',')
-        print(io, JSON3.write(k), ':')
+        print(io, JSON.json(k), ':')
         write_canonical(io, v)
     end
     print(io, '}')
@@ -32,8 +32,8 @@ function write_canonical(io::IO, x::Union{AbstractVector,Tuple})
 end
 write_canonical(io::IO, x::Nothing) = print(io, "null")
 write_canonical(io::IO, x::Bool) = print(io, x ? "true" : "false")
-write_canonical(io::IO, x::Symbol) = print(io, JSON3.write(String(x)))
-write_canonical(io::IO, x::AbstractString) = print(io, JSON3.write(String(x)))
+write_canonical(io::IO, x::Symbol) = print(io, JSON.json(String(x)))
+write_canonical(io::IO, x::AbstractString) = print(io, JSON.json(String(x)))
 write_canonical(io::IO, x::Integer) = print(io, x)
 write_canonical(io::IO, x::AbstractFloat) = print(io, isfinite(x) ? repr(Float64(x)) : "null")
 

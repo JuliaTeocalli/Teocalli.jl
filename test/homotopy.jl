@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Fast tests: the Whitehead tower driver: groups, both routes, the budget, the gate, the record fields, the identity checks of the stages.
 using Test
-using JSON3
+using JSON
 using Teocalli
 using Teocalli: AbelianGroup, sphere, cartesian_product, input_model, homotopy_groups, homotopy_group, homotopy_dict, ResourceBudget, HomotopyResult, HomotopyDegree
 
@@ -74,15 +74,15 @@ Th(t...) = AbelianGroup(0, collect(Int, t))
 
     @testset "the record fields" begin
         r = homotopy_groups(sphere(3), 4)
-        d = JSON3.read(JSON3.write(homotopy_dict(r)))
-        @test d[:schema] == "teocalli-homotopy-run/1" && d[:route] == "product" && d[:n] == 4
-        e = d[:degrees][Symbol("4")]
-        @test e[:status] == "computed" && e[:group][:free_rank] == 0 && collect(e[:group][:torsion]) == [2] && e[:stage] == 2
-        @test haskey(e, :cost) && haskey(e[:cost], :cumulative_seconds) && haskey(e, :checks) && occursin("Whitehead tower", e[:method])
-        @test Set(keys(d[:provenance])) == Set([:teocalli_commit, :julia, :date, :machine, :memory_measure])
-        @test Set(keys(d[:provenance][:machine])) == Set([:cpu, :ram, :os]) && Set(keys(e[:cost][:machine])) == Set([:cpu, :ram, :os])
-        z = JSON3.read(JSON3.write(homotopy_dict(homotopy_groups(sphere(3), 3; budget = ResourceBudget(seconds = 0.0)))))
-        @test z[:degrees][Symbol("2")][:status] == "over_budget" && z[:degrees][Symbol("2")][:limit] == "time" && !haskey(z[:degrees][Symbol("2")], :group)
+        d = JSON.parse(JSON.json(homotopy_dict(r)))
+        @test d["schema"] == "teocalli-homotopy-run/1" && d["route"] == "product" && d["n"] == 4
+        e = d["degrees"]["4"]
+        @test e["status"] == "computed" && e["group"]["free_rank"] == 0 && collect(e["group"]["torsion"]) == [2] && e["stage"] == 2
+        @test haskey(e, "cost") && haskey(e["cost"], "cumulative_seconds") && haskey(e, "checks") && occursin("Whitehead tower", e["method"])
+        @test Set(keys(d["provenance"])) == Set(["teocalli_commit", "julia", "date", "machine", "memory_measure"])
+        @test Set(keys(d["provenance"]["machine"])) == Set(["cpu", "ram", "os"]) && Set(keys(e["cost"]["machine"])) == Set(["cpu", "ram", "os"])
+        z = JSON.parse(JSON.json(homotopy_dict(homotopy_groups(sphere(3), 3; budget = ResourceBudget(seconds = 0.0)))))
+        @test z["degrees"]["2"]["status"] == "over_budget" && z["degrees"]["2"]["limit"] == "time" && !haskey(z["degrees"]["2"], "group")
     end
 
     @testset "check_stages: the identities of every stage of a production run" begin
@@ -103,11 +103,11 @@ Th(t...) = AbelianGroup(0, collect(Int, t))
                 @test st["degrees"][1] <= st["degrees"][2]
             end
             @test sort(collect(keys(covered))) == collect(1:r.last_stage.index)
-            dd = JSON3.read(JSON3.write(homotopy_dict(r)))
-            @test dd[:degrees][Symbol("4")][:checks][:stage_identities][:verdict] == "pass"
+            dd = JSON.parse(JSON.json(homotopy_dict(r)))
+            @test dd["degrees"]["4"]["checks"]["stage_identities"]["verdict"] == "pass"
         end
         @test all(d -> isempty(d.checks), plain.degrees)                                               # off by default
-        @test isempty(JSON3.read(JSON3.write(homotopy_dict(plain)))[:degrees][Symbol("3")][:checks])
+        @test isempty(JSON.parse(JSON.json(homotopy_dict(plain)))["degrees"]["3"]["checks"])
         # a broken stage is caught: g of the right reduction doubled breaks f g = 1
         S1 = whitehead_base(sphere(3))
         E = S1.effective_equivalence; ρ = E.right_reduction

@@ -2,6 +2,12 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows [Semantic Versioning](https://semver.org/). Each release lists features, newest first. A new invariant adds one line here.
 
+## 0.1.1
+
+### Changed
+- The JSON dependency is now [JSON.jl](https://github.com/JuliaIO/JSON.jl) (`JSON = "1.14"`) in place of JSON3.jl, which is deprecated in the General registry. The canonical bytes of `canonical_json` are unchanged: its string escapes were compared with the previous serializer on every Unicode scalar value and are now pinned by a test.
+- `Pi1.verify_certificate` reads a certificate with `JSON.parse`; it accepts a JSON string or an `AbstractDict` (a `Dict` or a `JSON.Object`). Parsed objects have string keys.
+
 ## 0.1.0
 
 First release.

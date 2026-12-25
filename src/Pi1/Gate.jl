@@ -8,7 +8,7 @@
 #             to the identity and some image is not the identity. One kind covers a character to Z/p (images are rotations of
 #             p points), A_5, SL(2,5), PSL(2,7) and A_7, so that the check never looks at a group table.
 
-using JSON3
+using JSON
 
 const CERT_SCHEMA = "teocalli-pi1/1"
 
@@ -268,7 +268,7 @@ end
 """
     verify_certificate(facets, cert; smith = false) -> Symbol
 
-Check a certificate (a JSON string, a `Dict` or a JSON3 object) against the facets and return the verified outcome. The edge-path
+Check a certificate (a JSON string, or an `AbstractDict` such as a `Dict` or a `JSON.Object`) against the facets and return the verified outcome. The edge-path
 presentations are rebuilt from the facets by the construction the certificate names (it must be `EDGEPATH_CONSTRUCTION`), and each
 component's presentation hash must equal the stored one, so the spanning tree and the generator and relator numbering are those the
 certificate was made for. Then, per component,
@@ -285,28 +285,28 @@ form of the original relation matrix: slow on large complexes). Throws `ErrorExc
 **Reference.** Lyndon-Schupp II.2, Holt-Eick-O'Brien 9.1.
 """
 function verify_certificate(facets, cert; smith::Bool = false)
-    cert = cert isa AbstractString ? JSON3.read(cert) : JSON3.read(JSON3.write(cert))
-    cert[:schema] == CERT_SCHEMA || error("unknown certificate schema $(cert[:schema])")
-    cert[:construction] == EDGEPATH_CONSTRUCTION ||
-        error("certificate was made with construction $(cert[:construction]), this code is $EDGEPATH_CONSTRUCTION")
+    cert = cert isa AbstractString ? JSON.parse(cert) : JSON.parse(JSON.json(cert))
+    cert["schema"] == CERT_SCHEMA || error("unknown certificate schema $(cert["schema"])")
+    cert["construction"] == EDGEPATH_CONSTRUCTION ||
+        error("certificate was made with construction $(cert["construction"]), this code is $EDGEPATH_CONSTRUCTION")
     comps = edge_path_presentations(facets)
-    length(cert[:components]) == length(comps) ||
-        error("certificate has $(length(cert[:components])) components, the complex has $(length(comps))")
+    length(cert["components"]) == length(comps) ||
+        error("certificate has $(length(cert["components"])) components, the complex has $(length(comps))")
     outcomes = Symbol[]; tiet = String[]
-    for (c, cc) in zip(comps, cert[:components])
+    for (c, cc) in zip(comps, cert["components"])
         P0 = c.presentation
-        ctx = "component $(cc[:index])"
-        presentation_sha256(P0) == cc[:presentation_sha256] ||
+        ctx = "component $(cc["index"])"
+        presentation_sha256(P0) == cc["presentation_sha256"] ||
             error("$ctx: the presentation rebuilt from the facets differs from the one the certificate was made for")
-        kind = String(cc[:kind])
+        kind = String(cc["kind"])
         if kind == "tietze"
-            moves = [(Int(m[1]), Int(m[2])) for m in cc[:moves]]
+            moves = [(Int(m[1]), Int(m[2])) for m in cc["moves"]]
             P = replay_moves(P0, moves)
             (nalive(P) == 0 && isempty(P.relators)) || error("$ctx: replay does not end with the empty presentation")
-            moves_sha256(moves) == cc[:moves_sha256] || error("$ctx: move hash differs")
-            push!(tiet, cc[:moves_sha256]); push!(outcomes, :trivial)
+            moves_sha256(moves) == cc["moves_sha256"] || error("$ctx: move hash differs")
+            push!(tiet, cc["moves_sha256"]); push!(outcomes, :trivial)
         elseif kind == "perm"
-            check_representation(P0, [collect(Int, p) for p in cc[:images]]; context = ctx)
+            check_representation(P0, [collect(Int, p) for p in cc["images"]]; context = ctx)
             push!(outcomes, :nontrivial)
         elseif kind == "none"
             push!(outcomes, :unknown)
@@ -314,13 +314,13 @@ function verify_certificate(facets, cert; smith::Bool = false)
             error("unknown certificate kind $kind")
         end
         if smith
-            AbelianGroup(cc[:abelianization][:free_rank], collect(Int, cc[:abelianization][:torsion])) == abelianization(P0) ||
+            AbelianGroup(cc["abelianization"]["free_rank"], collect(Int, cc["abelianization"]["torsion"])) == abelianization(P0) ||
                 error("$ctx: stored abelianization differs from the recomputed one")
         end
     end
     outcome = all(==(:trivial), outcomes) ? :trivial : any(==(:nontrivial), outcomes) ? :nontrivial : :unknown
-    String(cert[:outcome]) == String(outcome) || error("stored outcome $(cert[:outcome]) differs from verified $outcome")
-    bytes2hex(sha256(join(tiet, "\n"))) == cert[:moves_sha256] || error("overall move hash differs")
+    String(cert["outcome"]) == String(outcome) || error("stored outcome $(cert["outcome"]) differs from verified $outcome")
+    bytes2hex(sha256(join(tiet, "\n"))) == cert["moves_sha256"] || error("overall move hash differs")
     return outcome
 end
 

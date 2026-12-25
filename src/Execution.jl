@@ -184,7 +184,7 @@ end
 """
     ExecutionConfig(d::AbstractDict)
 
-The configuration that `to_dict(cfg)` describes (keys as strings or symbols; also what `JSON3.read` gives): `ExecutionConfig(to_dict(cfg)) == cfg`. This is how a batch controller hands a
+The configuration that `to_dict(cfg)` describes (keys as strings or symbols; also what `JSON.parse` gives): `ExecutionConfig(to_dict(cfg)) == cfg`. This is how a batch controller hands a
 configuration to a worker process. Unknown keys are an error.
 """
 function ExecutionConfig(d::AbstractDict)
