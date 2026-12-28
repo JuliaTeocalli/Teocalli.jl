@@ -65,6 +65,9 @@ function inclusion_of_raw_models(A, X)
 end
 
 @testset "space properties ($(PROPERTY_EXAMPLES) generated examples each, seed $(PROPERTY_SEED))" begin
+    # the reference helpers on unsorted facets (relabel leaves them unsorted): the edge {0, 2} shared by both triangles is one face (weekly run of 2026-12-28, issue #16)
+    @test euler_char([[10], [2, 13, 0], [9, 0, 2]]) == euler_char([[0], [1, 2, 4], [1, 3, 4]]) == 2
+
     # the generators themselves: the models are simplicial sets, one barycentric subdivision keeps the Euler characteristic, a connected pair really is one
     @check max_examples = PROPERTY_EXAMPLES db = PROPERTY_DB rng = Xoshiro(PROPERTY_SEED) function generated_spaces_are_valid(p = PAIR)
         X, A = p.X, p.A
