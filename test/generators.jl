@@ -66,7 +66,7 @@ function faces_by_dim(fs)
     top = maximum(length, fs) - 1
     out = [Set{Vector{Int}}() for _ in 0:top]
     for f in fs, mask in 1:(1 << length(f)) - 1
-        s = Int[f[i] for i in 1:length(f) if (mask >> (i - 1)) & 1 == 1]
+        s = sort!(Int[f[i] for i in 1:length(f) if (mask >> (i - 1)) & 1 == 1])   # sorted, so that a face shared by unsorted facets is counted once
         push!(out[length(s)], s)
     end
     return [sort!(collect(S)) for S in out]
