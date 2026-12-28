@@ -61,7 +61,7 @@ The reference data and the comparison harness are not part of this repository. T
 
 A test is a small program that runs part of Teocalli on an input whose answer is known, and fails if the answer differs. The suite is rerun automatically on every change, so an error introduced later is caught at once. The kinds of test below differ in where the "known answer" comes from and in what kind of error they can catch.
 
-**Examples with known answers.** The bulk of the suite: homology of spheres, projective spaces and Moore spaces, ``\pi_n`` of spheres in low degrees, the identities of every reduction, and inputs the computation must refuse. They are grouped into 25 independent groups and run on every change, on Linux, macOS and Windows, and on three versions of Julia. A bug that appears only on one operating system or one version of Julia shows up here.
+**Examples with known answers.** The bulk of the suite: homology of spheres, projective spaces and Moore spaces, ``\pi_n`` of spheres in low degrees, the identities of every reduction, and inputs the computation must refuse. They are grouped into 25 independent groups and run on every change, on Linux and Windows with three versions of Julia and on macOS with Julia 1.12. A bug that appears only on one operating system or one version of Julia shows up here.
 
 **Examples in the documentation.** Every example on these pages that shows its output is run when the documentation is built, and its printed output is compared with the text. An example shown here with its output is therefore an actual output of the current version.
 
