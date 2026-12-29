@@ -54,15 +54,21 @@ using Teocalli: ResourceBudget, Interrupted, with_budget, check_budget, check_de
     # A real SIGINT to a child process whose root task waits in the region (throwing into a running task with `schedule(t, e; error = true)` instead is what the Julia
     # manual calls incorrect: it can corrupt the scheduler). POSIX only: Windows has no SIGINT to send to another process.
     if !Sys.iswindows()
+        # Timing on a slow runner (macOS, -O0) is not assumed. The signal is sent only once a worker has started an item (the region's code is compiled and
+        # running by then), and sent again if no result has come after a few seconds. The loop is long (4000 items of 0.01 s, about 20 s on two workers), so an
+        # interrupt that works ends it long before its end, and one that never arrives shows as finished == 4000 instead of a hang.
         child = """
         using Teocalli: parallel_foreach, PARALLEL_MIN, PARALLEL, cancel_requested
         Base.exit_on_sigint(false)
         PARALLEL_MIN[] = 4
-        active = Threads.Atomic{Int}(0); finished = Threads.Atomic{Int}(0)
+        active = Threads.Atomic{Int}(0); finished = Threads.Atomic{Int}(0); started = Threads.Atomic{Bool}(false)
         parallel_foreach(1:8) do i; end                     # compiled before the signal can come
         println("ready"); flush(stdout)
         err = try
-            parallel_foreach(1:400) do i
+            parallel_foreach(1:4000) do i
+                # "inside" from the first worker to begin an item: no other task may run on the root task's thread, since a SIGINT that comes while that thread
+                # idles after a finished task is thrown where there is no handler (fatal on Julia 1.12)
+                Threads.atomic_cas!(started, false, true) || (println("inside"); flush(stdout))
                 Threads.atomic_add!(active, 1)
                 try
                     sleep(0.01)
@@ -80,14 +86,23 @@ using Teocalli: ResourceBudget, Interrupted, with_budget, check_budget, check_de
         cmd = `$(Base.julia_cmd()) --startup-file=no --project=$(Base.active_project()) -t 2 -e $child`
         p = open(pipeline(cmd; stderr = devnull), "r")
         @test readline(p) == "ready"
-        sleep(0.5)
-        kill(p, Base.SIGINT)
-        out = split(readline(p))
+        @test readline(p) == "inside"
+        result = Channel{String}(1)
+        @async put!(result, readline(p))
+        signals = 0
+        while signals < 5 && !isready(result)
+            kill(p, Base.SIGINT); signals += 1
+            timedwait(() -> isready(result), 5.0)
+        end
+        out = split(take!(result))
         wait(p)
         @test length(out) == 6 && out[1] == "result"
-        @test out[2] == "true"                                                     # the InterruptException reached the waiting task and was rethrown
-        @test out[3] == "0" && 0 < parse(Int, out[4]) < 400 && out[5] == "false"   # every worker ended, some items were done, the region is closed
-        @test out[6] == "true"                                                     # the parallel region asked the others to stop
+        @test out[2] == "true"                     # the InterruptException reached the waiting task and was rethrown
+        @test out[3] == "0"                        # every worker ended
+        @test 0 < parse(Int, out[4]) < 4000        # some items were done, and the loop did not run to its end
+        @test out[5] == "false"                    # the region is closed
+        @test out[6] == "true"                     # the parallel region asked the others to stop
+        signals > 1 && @info "interrupts: the child needed $signals SIGINTs"
     end
     @test interruptible() === nothing
     Base.exit_on_sigint(true)
