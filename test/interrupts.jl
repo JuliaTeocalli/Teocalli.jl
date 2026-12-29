@@ -64,13 +64,11 @@ using Teocalli: ResourceBudget, Interrupted, with_budget, check_budget, check_de
         active = Threads.Atomic{Int}(0); finished = Threads.Atomic{Int}(0); started = Threads.Atomic{Bool}(false)
         parallel_foreach(1:8) do i; end                     # compiled before the signal can come
         println("ready"); flush(stdout)
-        @async begin                                        # on the root task's thread: "inside" once a worker has begun an item
-            while !started[]; sleep(0.001); end
-            println("inside"); flush(stdout)
-        end
         err = try
             parallel_foreach(1:4000) do i
-                started[] = true
+                # "inside" from the first worker to begin an item: no other task may run on the root task's thread, since a SIGINT that comes while that thread
+                # idles after a finished task is thrown where there is no handler (fatal on Julia 1.12)
+                Threads.atomic_cas!(started, false, true) || (println("inside"); flush(stdout))
                 Threads.atomic_add!(active, 1)
                 try
                     sleep(0.01)
@@ -89,7 +87,6 @@ using Teocalli: ResourceBudget, Interrupted, with_budget, check_budget, check_de
         p = open(pipeline(cmd; stderr = devnull), "r")
         @test readline(p) == "ready"
         @test readline(p) == "inside"
-        sleep(0.2)                                          # the "inside" task has ended
         result = Channel{String}(1)
         @async put!(result, readline(p))
         signals = 0
