@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Property-based tests (Supposition.jl, modelled on Hypothesis): the seeded generators of algebra/helpers.jl driven by generated parameters, so that every run draws
 # fresh examples and a failure is shrunk to a small counterexample, and a stateful test of the memo tables. The includer defines `PROPERTY_EXAMPLES` (the number of
-# generated examples per property) and `PROPERTY_SEED` (of the generator's RNG): run_properties.jl (nightly: many examples, a fresh seed) or property_replay.jl (in the
-# fast suite: one example from a fixed seed, so that the definitions are exercised, plus the counterexamples recorded in SuppositionDB/, which are always replayed). A failing property records its shrunk counterexample in SuppositionDB/ (commit it: the fast suite then replays it every run).
+# generated examples per property) and `PROPERTY_SEED` (of the generator's RNG): run_properties.jl (weekly: many examples, a fresh seed) or property_replay.jl (in the
+# fast suite: one example from a fixed seed, so that the definitions are exercised, plus any counterexamples recorded locally in SuppositionDB/). A failing property records its shrunk counterexample in SuppositionDB/ (git-ignored); one worth keeping is added as an explicit @test beside its property.
 using Test
 using Random
 using Supposition, Supposition.Data
